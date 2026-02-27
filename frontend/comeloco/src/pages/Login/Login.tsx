@@ -17,10 +17,6 @@ export default function Login() {
           <input type="text" placeholder="Introduce tu usuario" {...register("usuario", { required: "El usuario es obligatorio" })}/>
           {errors.usuario && <p className="error">{errors.usuario.message}</p>}
 
-          <label className="label-text">Correo electrónico:</label>
-          <input type="email" placeholder="Introduce tu correo" {...register("email", { required: "El email es obligatorio" , pattern: {value: /^[a-zA-Z0-9._%+-]+@gmail\.com$/, message: "El correo debe ser un Gmail válido"}})}/>
-          {errors.email && <p className="error">{errors.email.message}</p>}
-
           <label className="label-text">Contraseña:</label>
           <input type="password" placeholder="Introduce tu contraseña" {...register("password", { required: "La contraseña es obligatoria" })}/>
           {errors.password && <p className="error">{errors.password.message}</p>}
