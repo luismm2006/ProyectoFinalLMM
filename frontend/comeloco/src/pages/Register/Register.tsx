@@ -1,16 +1,26 @@
 ﻿import "./Register.css";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { RegisterInputs } from "../../types/types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { postRegister } from "../../services/authService";
+import { useState } from "react";
 
 export default function Register() {
   const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterInputs>();
+  const [error, setError] = useState <string>("");
 
-  const onSubmit: SubmitHandler<RegisterInputs> = (data) => {
-    const { repeatPassword, ...dataToSend } = data;
-    console.log("Datos enviados al backend:", dataToSend);
+  const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
+    try {
+      setError("");
+      await postRegister(data);
+      navigate("/login");
+    } catch (error) {
+      if (error instanceof Error) { 
+        setError(error.message)
+      }
+    }
   };
-
+  const navigate = useNavigate();
 
   const password = watch("password");
 
@@ -25,9 +35,9 @@ export default function Register() {
           <input
             type="text"
             placeholder="Introduce tu usuario"
-            {...register("usuario", { required: "El usuario es obligatorio" })}
+            {...register("username", { required: "El usuario es obligatorio" })}
           />
-          {errors.usuario && <p className="error">{errors.usuario.message}</p>}
+          {errors.username && <p className="error">{errors.username.message}</p>}
 
           <label className="label-text">Correo electrónico:</label>
           <input
@@ -65,7 +75,8 @@ export default function Register() {
           />
           {errors.repeatPassword && <p className="error">{errors.repeatPassword.message}</p>}
           <Link to={"/login"} className="login-text">¿Ya tienes una cuenta?</Link>
-            
+            {error && <p className="error">{error}</p>}
+
           <button type="submit" className="register-btn">Registrarse</button>
         </form>
       </div>

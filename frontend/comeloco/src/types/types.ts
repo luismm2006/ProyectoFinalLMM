@@ -1,11 +1,21 @@
 export interface LoginInputs{
-    usuario: string; 
+    username: string; 
     email: string; 
     password: string;
 }
 export interface RegisterInputs { 
-    usuario: string; 
+    username: string; 
     email: string; 
     password: string; 
-    repeatPassword: string; // solo para validación 
+    repeatPassword: string; 
+}
+
+
+
+export interface RegisterResponse {
+  id: number;
+  username: string;
+  email: string;
+  rol: string;
+  points: number;
 }

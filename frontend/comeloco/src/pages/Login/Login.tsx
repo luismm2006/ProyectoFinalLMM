@@ -14,8 +14,8 @@ export default function Login() {
         <h1>Inicio de sesión</h1>
         <form onSubmit={handleSubmit(onSubmit)}>
           <label className="label-text">Usuario:</label>
-          <input type="text" placeholder="Introduce tu usuario" {...register("usuario", { required: "El usuario es obligatorio" })}/>
-          {errors.usuario && <p className="error">{errors.usuario.message}</p>}
+          <input type="text" placeholder="Introduce tu usuario" {...register("username", { required: "El usuario es obligatorio" })}/>
+          {errors.username && <p className="error">{errors.username.message}</p>}
 
           <label className="label-text">Contraseña:</label>
           <input type="password" placeholder="Introduce tu contraseña" {...register("password", { required: "La contraseña es obligatoria" })}/>
