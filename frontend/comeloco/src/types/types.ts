@@ -19,3 +19,7 @@ export interface RegisterResponse {
   rol: string;
   points: number;
 }
+
+export interface LoginResponse{
+    token : string;
+}

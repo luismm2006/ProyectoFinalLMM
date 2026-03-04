@@ -7,21 +7,32 @@ import { useState } from "react";
 
 export default function Register() {
   const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterInputs>();
-  const [error, setError] = useState <string>("");
+  const [error, setError] = useState<string>("");
+  const [showPopup, setShowPopup] = useState<boolean>(false);
+  const navigate = useNavigate();
 
   const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
     try {
       setError("");
+      setShowPopup(false);
+
       await postRegister(data);
-      navigate("/login");
+
+      setShowPopup(true);
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 2000);
+
     } catch (error) {
-      if (error instanceof Error) { 
-        setError(error.message)
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError("Error desconocido");
       }
     }
   };
-  const navigate = useNavigate();
-
+  /** Para validar el repet password, asi se almacena del tiron la password*/
   const password = watch("password");
 
   return (
@@ -74,12 +85,24 @@ export default function Register() {
             })}
           />
           {errors.repeatPassword && <p className="error">{errors.repeatPassword.message}</p>}
+
           <Link to={"/login"} className="login-text">¿Ya tienes una cuenta?</Link>
-            {error && <p className="error">{error}</p>}
+
+          {error && <p className="error">{error}</p>}
 
           <button type="submit" className="register-btn">Registrarse</button>
+          <Link to={"/home"} className="home-text">Volver</Link>
         </form>
       </div>
+
+      {showPopup && (
+        <div className="popup-overlay">
+          <div className="popup-box">
+            <h2>¡Registro exitoso!</h2>
+            <p>Serás redirigido al inicio de sesión en unos segundos...</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
