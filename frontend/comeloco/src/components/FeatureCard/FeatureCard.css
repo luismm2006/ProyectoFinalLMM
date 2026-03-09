@@ -1,0 +1,43 @@
+/* ---------------------- */
+/*     FEATURE CARD       */
+/* ---------------------- */
+
+.feature-card {
+  width: 280px;
+  background-color: #fafafa;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card .icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.feature-card p {
+  font-size: 1rem;
+  color: #444;
+}
+
+/* ---------------------- */
+/*      RESPONSIVE        */
+/* ---------------------- */
+
+@media (max-width: 480px) {
+  .feature-card {
+    width: 90%;
+    max-width: 350px;
+  }
+}

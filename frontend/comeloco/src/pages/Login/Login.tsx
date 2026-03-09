@@ -52,7 +52,7 @@ export default function Login() {
           {error && <p className="error">{error}</p>}
 
           <button type="submit" className="login-btn">Iniciar Sesión</button>
-          <Link to={"/home"} className="home-text">Volver</Link>
+          <Link to={"/home"} className="back-btn">Volver</Link>
         </form>
       </div>
       {showPopup && (

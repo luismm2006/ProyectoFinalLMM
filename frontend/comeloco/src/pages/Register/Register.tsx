@@ -91,7 +91,7 @@ export default function Register() {
           {error && <p className="error">{error}</p>}
 
           <button type="submit" className="register-btn">Registrarse</button>
-          <Link to={"/home"} className="home-text">Volver</Link>
+          <Link to={"/home"} className="back-btn">Volver</Link>
         </form>
       </div>
 
