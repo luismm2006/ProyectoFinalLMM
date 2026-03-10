@@ -58,7 +58,7 @@ export default function Login() {
       {showPopup && (
         <div className="popup-overlay">
           <div className="popup-box">
-            <h2>Login exitoso!</h2>
+            <h2>¡Inicio de sesión exitoso!</h2>
             <p>Serás redirigido al inicio en unos segundos...</p>
           </div>
         </div>

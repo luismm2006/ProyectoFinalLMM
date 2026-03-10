@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect} from "react";
 import type { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface AuthContextType {
   token: string | null;
@@ -25,7 +26,7 @@ interface AuthProviderProps {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [token, setTokenState] = useState<string | null>(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     if (savedToken) {
@@ -41,6 +42,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 const logout = () => {
     localStorage.removeItem("token");
     setTokenState(null);
+    navigate("/home");
   };
 
   return (

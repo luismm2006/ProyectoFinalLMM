@@ -1,0 +1,239 @@
+/* CONTENEDOR GENERAL */
+.carta-content {
+  width: 100%;
+  padding-top: 2rem;
+}
+
+/* ---------------------- */
+/*      CATEGORÍAS        */
+/* ---------------------- */
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-bottom: 1.5rem;
+}
+
+.category {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.category:hover {
+  background: #d0d0d0;
+}
+
+.category.active {
+  background: #007bff;
+  color: white;
+}
+
+/* ---------------------- */
+/*        BUSCADOR        */
+/* ---------------------- */
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-box input {
+  padding: 0.5rem;
+  width: 260px;
+  border-radius: 6px;
+  border: 3px solid #D8BFD8;
+  transition: 0.2s;
+}
+
+.search-box input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* ---------------------- */
+/*   GRID DE PRODUCTOS    */
+/* ---------------------- */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 0 3rem;
+}
+
+.product-card {
+  border: 4px solid #D8BFD8;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 10px ;
+  background: white;
+  transition: 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: #007bff;
+}
+
+/* IMAGEN */
+.image-placeholder {
+  width: 100%;
+  height: 160px;
+  border: 2px dashed #aaa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------------------- */
+/*   TEXTO DEL PRODUCTO   */
+/* ---------------------- */
+
+.product-name {
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.product-price {
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ---------------------- */
+/*         STOCK          */
+/* ---------------------- */
+
+.stock-zero {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.stock-ok {
+  color: green;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* ---------------------- */
+/*        BOTONES         */
+/* ---------------------- */
+
+.product-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-personalizar,
+.btn-carrito {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+/* PERSONALIZAR */
+.btn-personalizar {
+  background: #FFD700;
+  border: 2px solid black;
+}
+
+.btn-personalizar:hover {
+  background: #e6b800;
+}
+
+/* AÑADIR AL CARRITO */
+.btn-carrito {
+  background: #00BFFF;
+  color: rgb(0, 0, 0);
+    border: 2px solid black;
+
+}
+
+.btn-carrito:hover {
+  background: #248eff;
+}
+
+/* DESHABILITADOS */
+.btn-personalizar:disabled,
+.btn-carrito:disabled {
+  background: #999 !important;
+  border: 2px solid #666 !important;
+  color: #444 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+
+/* ---------------------- */
+/*     SIN RESULTADOS     */
+/* ---------------------- */
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #777;
+  margin-top: 2rem;
+}
+
+/* ---------------------- */
+/*      RESPONSIVE        */
+/* ---------------------- */
+
+/* Tablets grandes */
+@media (max-width: 1100px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 2rem;
+  }
+}
+
+/* Tablets pequeñas */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .image-placeholder {
+    height: 140px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 0 1rem;
+  }
+
+  .image-placeholder {
+    height: 130px;
+  }
+
+  .product-card {
+    padding: 0.8rem;
+  }
+}
