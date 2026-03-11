@@ -6,6 +6,9 @@ import { AuthProvider } from './context/AuthContext'
 import Layout from './components/layout/Layout'
 import HomePage from './pages/Home/HomePage'
 import Menu from './pages/Menu/Menu'
+import PublicRoute from './routes/PublicRoute'
+import Customize from './pages/Menu/Customize/Customize'
+import PrivateRoute from './routes/PrivateRoute'
 
 function App() {
 
@@ -14,14 +17,14 @@ function App() {
       <BrowserRouter>
         <AuthProvider>
             <Routes>
-              <Route path='/login' element={<Login/>}></Route>
-              <Route path='/register' element={<Register/>}></Route>
+              <Route path='/login' element={<PublicRoute><Login/></PublicRoute>}></Route>
+              <Route path='/register' element={<PublicRoute><Register/></PublicRoute>}></Route>
                <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/home" element={<HomePage />} />
                 {/* aquí irán carta, ofertas, carrito, perfil, etc */}
                 <Route path="/menu" element={<Menu />} />
-                
+                <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
               
               </Route>
             </Routes>

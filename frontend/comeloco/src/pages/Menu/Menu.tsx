@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import "./Menu.css";
+import { useNavigate } from "react-router-dom";
 
 export default function Menu() {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Todos");
   const token = localStorage.getItem("token");
@@ -17,6 +19,14 @@ export default function Menu() {
   ];
 
   const categories = ["Todos", "Pollo", "Ternera", "Vegetariana", "Patatas", "Bebidas"];
+  
+  if (products.length === 0) {
+    return (
+      <div className="carta-content">
+        <p className="no-products">No hay productos disponibles en este momento.</p>
+      </div>
+    );
+  }
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory = category === "Todos" || product.category === category;
@@ -74,6 +84,7 @@ export default function Menu() {
                   <button
                     className="btn-personalizar"
                     disabled={product.stock === 0}
+                    onClick={() => navigate("/customize/" + product.id)}
                   >
                     Personalizar
                   </button>

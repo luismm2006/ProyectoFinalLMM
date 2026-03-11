@@ -6,6 +6,7 @@ interface AuthContextType {
   token: string | null;
   setToken: (token: string) => void;
   logout: () => void;
+  loading: boolean;
 }
 
 
@@ -27,12 +28,16 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [token, setTokenState] = useState<string | null>(null);
   const navigate = useNavigate();
+  const [loading, setLoading] = useState<boolean>(true);
+
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     if (savedToken) {
       setTokenState(savedToken);
     }
+    setLoading(false);
   }, []);
+
 
   const setToken = (newToken: string) => {
     localStorage.setItem("token", newToken);
@@ -46,7 +51,7 @@ const logout = () => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, setToken, logout }}>
+    <AuthContext.Provider value={{ token, setToken, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

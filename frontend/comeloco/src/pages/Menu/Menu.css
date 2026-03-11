@@ -197,6 +197,13 @@
   color: #777;
   margin-top: 2rem;
 }
+.no-products {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #555;
+  margin-top: 3rem;
+  font-weight: bold;
+}
 
 /* ---------------------- */
 /*      RESPONSIVE        */
