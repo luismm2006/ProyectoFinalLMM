@@ -7,6 +7,7 @@ export default function Menu() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Todos");
   const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
 
   // Simulación de productos
   const products = [
@@ -60,6 +61,13 @@ export default function Menu() {
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
+        {token && role === "admin" && (
+          <div className="admin-buttons">
+            <button className="btn-add" onClick={() => navigate("/add")}>
+              Añadir Producto
+            </button>
+          </div>
+        )}
 
       {/* GRID DE PRODUCTOS */}
       <div className="products-grid">
@@ -79,7 +87,7 @@ export default function Menu() {
                 <p className="stock-ok">Stock: {product.stock}</p>
               )}
 
-              {token && (
+              {token && role !== "admin" && (
                 <div className="product-buttons">
                   <button
                     className="btn-personalizar"
@@ -97,7 +105,28 @@ export default function Menu() {
                   </button>
                 </div>
               )}
-
+              { token && role === "admin" && (
+                <div className="product-buttons">
+                  <button
+                    className="admin-btn-detalles"
+                    onClick={() => navigate("/details/" + product.id)}
+                  >
+                    Detalles
+                  </button>
+                  <button
+                    className="admin-btn-eliminar"
+                    onClick={() => navigate("/delete/" + product.id)}
+                  >
+                    Eliminar
+                  </button>
+                  <button
+                    className="admin-btn-editar"
+                    onClick={() => navigate("/edit/" + product.id)}
+                  >
+                    Editar
+                  </button>
+                </div>
+              )}
             </div>
           ))
         ) : (

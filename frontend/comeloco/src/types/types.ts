@@ -23,5 +23,13 @@ export interface RegisterResponse {
 export interface LoginResponse{
     token : string;
 }
+export interface JwtPayload {
+  id: number;
+  username: string;
+  email: string;
+  role: string;
+  exp: number;
+  iat: number;
+}
 
 
