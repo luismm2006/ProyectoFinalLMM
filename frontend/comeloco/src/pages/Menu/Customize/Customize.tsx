@@ -1,31 +1,31 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./Customize.css";
-import type { Ingredient } from "../../../types/ingredient";
+import type { Food } from "../../../types/foodResponse";
+import type { IngredientCustomResponse } from "../../../types/ingredient";
+import { getFoodById } from "../../../services/foodService";
 
 export default function Customize() {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  const [product, setProduct] = useState<any>(null);
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [product, setProduct] = useState<Food | null>(null);
+  const [ingredients, setIngredients] = useState<IngredientCustomResponse[]>([]);
 
   useEffect(() => {
-    // Aquí luego harás fetch(`/api/productos/${id}`)
-    setProduct({
-      id,
-      name: "Burger Personalizable",
-      description: "Descripción del producto",
-      basePrice: 7.50,
-      image: null,
-    });
-
-    // Ingredientes simulados
-    setIngredients([
-      { id: 1, name: "Ingrediente 1", quantity: 1 },
-      { id: 2, name: "Ingrediente 2", quantity: 1 },
-      { id: 3, name: "Ingrediente 3", quantity: 1 },
-    ]);
+    const fetchProduct = async () => {
+      try {
+        const res = await getFoodById(id!);
+        setProduct(res);
+      } catch (error) {
+        if (error instanceof Error) {
+          setError(error.message);
+        } else {
+          setError("Error desconocido");
+        }
+      }
+    };
+    fetchProduct();
   }, [id]);
 
   const updateQuantity = (ingredientId: number, delta: number) => {
@@ -54,13 +54,13 @@ export default function Customize() {
   return (
     <div className="personalizar-container">
 
-      <div className="image-placeholder-big">X</div>
+    <div className="image-placeholder">{product.image ? <img src={product.image} alt={product.name} /> : <span>Imagen no disponible</span>}</div>
 
       <h2>{product.name}</h2>
       <p>{product.description}</p>
 
       <h3>Precio Cambiante</h3>
-      <p>{product.basePrice.toFixed(2)}€</p>
+      <p>{product.price.toFixed(2)}€</p>
 
       <h3>Ingredientes</h3>
 
@@ -100,7 +100,9 @@ export default function Customize() {
           </div>
         ))}
       </div>
-
+        {error && 
+          <p className="error">{error}</p>
+        }
       <div className="personalizar-buttons">
         <button className="btn-add">Añadir</button>
         <button className="btn-back" onClick={() => navigate(-1)}>Volver</button>

@@ -3,11 +3,10 @@ import type { LoginInputs, LoginResponse, RegisterInputs, RegisterResponse } fro
 
 
 
-const URL = "http://localhost:8080/api/auth/";
-
+const URLAuth = "http://localhost:8080/api/auth/";
 export async function postRegister(userRegister : RegisterInputs) : Promise<RegisterResponse>{
 
-    const res  = await fetch(URL + "register", {
+    const res  = await fetch(URLAuth + "register", {
         method: "POST", 
         headers: { "Content-Type": "application/json" }, 
         body: JSON.stringify(userRegister)
@@ -22,7 +21,7 @@ export async function postRegister(userRegister : RegisterInputs) : Promise<Regi
 
 export async function postLogin(userLogin : LoginInputs) : Promise<LoginResponse>{
 
-    const res  = await fetch(URL + "login", {
+    const res  = await fetch(URLAuth + "login", {
         method: "POST", 
         headers: { "Content-Type": "application/json" }, 
         body: JSON.stringify(userLogin)
@@ -34,3 +33,4 @@ export async function postLogin(userLogin : LoginInputs) : Promise<LoginResponse
     const data = await res.json();
     return data;
 }
+

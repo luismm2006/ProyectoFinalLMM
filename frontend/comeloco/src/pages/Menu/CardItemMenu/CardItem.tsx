@@ -1,0 +1,65 @@
+import { useNavigate } from "react-router-dom";
+import type { Food } from "../../../types/foodResponse";
+import "./CardItem.css";
+export default function CardItem( { product }: { product: Food }) {
+    const navigate = useNavigate();
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    return (
+        <div key={product.id} className="product-card">
+
+              <div className="image-placeholder">{product.image ? <img src={product.image} alt={product.name} /> : <span>Imagen no disponible</span>}</div>
+
+              <p className="product-name">{product.name}</p>
+              <p className="product-price">{product.price} €</p>
+
+              {/* STOCK */}
+              {product.stock === 0 ? (
+                <p className="stock-zero">SIN STOCK</p>
+              ) : (
+                <p className="stock-ok">Stock: {product.stock}</p>
+              )}
+
+              {token && role !== "admin" && (
+                <div className="product-buttons">
+                  <button
+                    className="btn-personalizar"
+                    disabled={product.stock === 0}
+                    onClick={() => navigate("/customize/" + product.id)}
+                  >
+                    Personalizar
+                  </button>
+
+                  <button
+                    className="btn-carrito"
+                    disabled={product.stock === 0}
+                  >
+                    Añadir al carrito
+                  </button>
+                </div>
+              )}
+              { token && role === "admin" && (
+                <div className="product-buttons">
+                  <button
+                    className="admin-btn-detalles"
+                    onClick={() => navigate("/details/" + product.id)}
+                  >
+                    Detalles
+                  </button>
+                  <button
+                    className="admin-btn-eliminar"
+                    onClick={() => navigate("/delete/" + product.id)}
+                  >
+                    Eliminar
+                  </button>
+                  <button
+                    className="admin-btn-editar"
+                    onClick={() => navigate("/edit/" + product.id)}
+                  >
+                    Editar
+                  </button>
+                </div>
+              )}
+            </div>
+    );
+}
