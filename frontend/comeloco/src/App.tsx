@@ -25,7 +25,7 @@ function App() {
                 {/* aquí irán carta, ofertas, carrito, perfil, etc */}
                 <Route path="/menu" element={<Menu />} />
                 <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
-              
+                <Route path='*' element={<HomePage />} />
               </Route>
             </Routes>
         </AuthProvider>

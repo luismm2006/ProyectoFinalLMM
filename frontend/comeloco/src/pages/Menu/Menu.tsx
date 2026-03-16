@@ -3,22 +3,33 @@ import "./Menu.css";
 import { useNavigate } from "react-router-dom";
 import type { Food } from "../../types/foodResponse";
 import CardItem from "./CardItemMenu/CardItem";
-import { getAllFood } from "../../services/foodService";
+import { useAuth } from "../../context/AuthContext";
+import { getAllCategories} from "../../services/categoryService";
+import type { CategoryResponse } from "../../types/category";
+import { useMenu } from "./Hooks/useMenu";
 
 export default function Menu() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  
   const [error, setError] = useState<string>("");
+  
   const [products, setProducts] = useState<Food[]>([]);
-  const [category, setCategory] = useState("Todos");
-  const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role");
+  
+  const [category, setCategory] = useState<CategoryResponse>({id: 0, name: "Todos"});
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
+  
+  const { handleGetFoodByCategory, handleGetAllFood } = useMenu({ setProducts, setError });
+
+  const {token, role} = useAuth();
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await getAllFood();
-        setProducts(data);
+        handleGetAllFood();
+        const dataCategories: CategoryResponse[] = await getAllCategories(); 
+        setCategories(dataCategories);
+        
       } catch (error) {
         if (error instanceof Error) {
           setError(error.message);
@@ -31,7 +42,6 @@ export default function Menu() {
   }, []);
   
   
-  const categories = ["Todos", "Pollo", "Ternera", "Vegetariana", "Patatas", "Bebidas"];
   
   if (products.length === 0) {
     return (
@@ -42,23 +52,36 @@ export default function Menu() {
   }
 
   const filteredProducts = products.filter((product) => {
-    const matchesCategory = category === "Todos" || product.category === category;
     const matchesSearch = product.name.toLocaleLowerCase().includes(search.toLocaleLowerCase());
-    return matchesCategory && matchesSearch;
+    return matchesSearch;
   });
-
+  
   return (
     <div className="carta-content">
 
       {/* CATEGORÍAS */}
       <div className="categories">
+        <button
+          className={category.name === "Todos" ? "category active" : "category"}
+          onClick={() => {
+            setCategory({id: 0, name: "Todos"})
+            handleGetAllFood();
+          }}
+
+        >
+          Todos
+        </button>
         {categories.map((cat) => (
           <button
-            key={cat}
-            className={category === cat ? "category active" : "category"}
-            onClick={() => setCategory(cat)}
+            key={cat.id}
+            className={cat === category  ? "category active" : "category"}
+            onClick={() => {
+              setCategory(cat);
+              handleGetFoodByCategory(cat.id);
+            }
+          }
           >
-            {cat}
+            {cat.name}
           </button>
         ))}
       </div>

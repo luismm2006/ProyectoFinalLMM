@@ -1,9 +1,14 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./Customize.css";
+
 import type { Food } from "../../../types/foodResponse";
 import type { IngredientCustomResponse } from "../../../types/ingredient";
+
 import { getFoodById } from "../../../services/foodService";
+import ProductHeader from "../../../components/Customize/ProductHeader";
+import IngredientList from "../../../components/Customize/IngredientList";
+import CustomizeButtons from "../../../components/Customize/CustomizeButtons";
 
 export default function Customize() {
   const { id } = useParams();
@@ -17,6 +22,12 @@ export default function Customize() {
       try {
         const res = await getFoodById(id!);
         setProduct(res);
+
+        // ⚠️ Aquí deberías llamar a tu endpoint de ingredientes
+        // Ejemplo:
+        // const ing = await getIngredientsByFoodId(id!);
+        // setIngredients(ing);
+
       } catch (error) {
         if (error instanceof Error) {
           setError(error.message);
@@ -25,25 +36,15 @@ export default function Customize() {
         }
       }
     };
+
     fetchProduct();
   }, [id]);
 
-  const updateQuantity = (ingredientId: number, delta: number) => {
+  const updateQuantity = (ingredientId: number, newQty: number) => {
     setIngredients(prev =>
-        prev.map(ing =>
+      prev.map(ing =>
         ing.id === ingredientId
-            ? { ...ing, quantity: Math.min(2, Math.max(0, ing.quantity + delta)) }
-            : ing
-        )
-    );
-  };
-
-
-  const updateQuantityFromInput = (ingredientId: number, value: number) => {
-    setIngredients((prev) =>
-      prev.map((ing) =>
-        ing.id === ingredientId
-          ? { ...ing, quantity: Math.max(0, value) }
+          ? { ...ing, quantity: newQty }
           : ing
       )
     );
@@ -54,60 +55,21 @@ export default function Customize() {
   return (
     <div className="personalizar-container">
 
-    <div className="image-placeholder">{product.image ? <img src={product.image} alt={product.name} /> : <span>Imagen no disponible</span>}</div>
-
-      <h2>{product.name}</h2>
-      <p>{product.description}</p>
-
-      <h3>Precio Cambiante</h3>
-      <p>{product.price.toFixed(2)}€</p>
+      {/* Encabezado del producto */}
+      <ProductHeader product={product} />
 
       <h3>Ingredientes</h3>
 
-      <div className="ingredients-list">
-        {ingredients.map((ing) => (
-          <div key={ing.id} className="ingredient-item">
+      {/* Lista de ingredientes */}
+      <IngredientList
+        ingredients={ingredients}
+        onQuantityChange={updateQuantity}
+      />
 
-            <h4 className="ingredient-title">{ing.name}</h4>
+      {error && <p className="error">{error}</p>}
 
-            <div className="quantity-box">
-
-              <button
-                className="qty-btn minus"
-                onClick={() => updateQuantity(ing.id, -1)}
-              >
-                -
-              </button>
-
-              <input
-                type="number"
-                className="qty-input"
-                value={ing.quantity}
-                min={0}
-                onChange={(e) =>
-                 updateQuantityFromInput(ing.id, Math.min(2, Number(e.target.value)))
-                }
-              />
-
-              <button
-                className="qty-btn plus"
-                onClick={() => updateQuantity(ing.id, 1)}
-              >
-                +
-              </button>
-
-            </div>
-          </div>
-        ))}
-      </div>
-        {error && 
-          <p className="error">{error}</p>
-        }
-      <div className="personalizar-buttons">
-        <button className="btn-add">Añadir</button>
-        <button className="btn-back" onClick={() => navigate(-1)}>Volver</button>
-      </div>
-
+      {/* Botones */}
+      <CustomizeButtons onBack={() => navigate(-1)} />
     </div>
   );
 }

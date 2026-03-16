@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
 import "./CardItem.css";
+import { useAuth } from "../../../context/AuthContext";
 export default function CardItem( { product }: { product: Food }) {
     const navigate = useNavigate();
-    const token = localStorage.getItem("token");
-    const role = localStorage.getItem("role");
+    const {token, role} = useAuth();
+    
     return (
         <div key={product.id} className="product-card">
 

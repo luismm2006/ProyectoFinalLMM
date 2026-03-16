@@ -10,22 +10,13 @@ export default function Login() {
   const { register, handleSubmit, formState: { errors } } = useForm<LoginInputs>();
   const { setToken } = useAuth();
   const [error, setError] = useState<string>("");
-  const [showPopup, setShowPopup] = useState<boolean>(false);
-  const navigate = useNavigate();
   
     const onSubmit: SubmitHandler<LoginInputs> = async (data) => {
       try {
         setError("");
-        setShowPopup(false);
   
         const res = await postLogin(data);
         setToken(res.token);
-  
-        setShowPopup(true);
-  
-        setTimeout(() => {
-          navigate("/home");
-        }, 2000);
   
       } catch (error) {
         if (error instanceof Error) {
@@ -55,14 +46,7 @@ export default function Login() {
           <Link to={"/home"} className="back-btn">Volver</Link>
         </form>
       </div>
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-box">
-            <h2>¡Inicio de sesión exitoso!</h2>
-            <p>Serás redirigido al inicio en unos segundos...</p>
-          </div>
-        </div>
-      )}
+      
     </div>
   );
 }

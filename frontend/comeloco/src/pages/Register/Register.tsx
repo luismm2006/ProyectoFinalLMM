@@ -8,21 +8,13 @@ import { useState } from "react";
 export default function Register() {
   const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterInputs>();
   const [error, setError] = useState<string>("");
-  const [showPopup, setShowPopup] = useState<boolean>(false);
-  const navigate = useNavigate();
 
   const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
     try {
       setError("");
-      setShowPopup(false);
 
       await postRegister(data);
 
-      setShowPopup(true);
-
-      setTimeout(() => {
-        navigate("/login");
-      }, 2000);
 
     } catch (error) {
       if (error instanceof Error) {
@@ -95,14 +87,7 @@ export default function Register() {
         </form>
       </div>
 
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-box">
-            <h2>¡Registro exitoso!</h2>
-            <p>Serás redirigido al inicio de sesión en unos segundos...</p>
-          </div>
-        </div>
-      )}
+      
     </div>
   );
 }
