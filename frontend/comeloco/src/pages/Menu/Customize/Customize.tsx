@@ -9,24 +9,28 @@ import { getFoodById } from "../../../services/foodService";
 import ProductHeader from "../../../components/Customize/ProductHeader";
 import IngredientList from "../../../components/Customize/IngredientList";
 import CustomizeButtons from "../../../components/Customize/CustomizeButtons";
+import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
+import { useAuth } from "../../../context/AuthContext";
 
 export default function Customize() {
   const { id } = useParams();
+  const { token, loading} = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const [product, setProduct] = useState<Food | null>(null);
   const [ingredients, setIngredients] = useState<IngredientCustomResponse[]>([]);
 
   useEffect(() => {
+    if (loading) return;
+    if (!token) return;
     const fetchProduct = async () => {
       try {
         const res = await getFoodById(id!);
         setProduct(res);
 
-        // ⚠️ Aquí deberías llamar a tu endpoint de ingredientes
-        // Ejemplo:
-        // const ing = await getIngredientsByFoodId(id!);
-        // setIngredients(ing);
+        const ing = await getIngredientsFoodByFoodId(id!, token!);
+        setIngredients(ing);
+        
 
       } catch (error) {
         if (error instanceof Error) {
@@ -38,7 +42,7 @@ export default function Customize() {
     };
 
     fetchProduct();
-  }, [id]);
+  }, [id, token, loading]);
 
   const updateQuantity = (ingredientId: number, newQty: number) => {
     setIngredients(prev =>

@@ -8,7 +8,7 @@ interface useMenuType {
 }
 
 export const useMenu = ({ setProducts, setError }: useMenuType) => {
-  const handleGetFoodByCategory = async (categoryId: Number) => {
+  const handleGetFoodByCategory = async (categoryId: Number) => {   
     try {
       const data : Food[] = await getFoodByCategory(categoryId);
       setProducts(data);

@@ -9,13 +9,15 @@ interface Props {
 export default function IngredientList({ ingredients, onQuantityChange }: Props) {
   return (
     <div className="ingredients-list">
-      {ingredients.map((ing) => (
+      {ingredients.length !== 0 ? ingredients.map((ing) => (
         <IngredientItem
           key={ing.id}
           ingredient={ing}
           onQuantityChange={onQuantityChange}
         />
-      ))}
+      )) : (
+        <p>No hay ingredientes para personalizar disponibles.</p>
+      )}
     </div>
   );
 }
