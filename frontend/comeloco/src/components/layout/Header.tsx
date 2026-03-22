@@ -23,7 +23,7 @@ export default function Header() {
 
           {token ? (
             <>
-              <Link to="/carrito">Carrito</Link>
+              <Link to="/cart">Carrito</Link>
               <Link to="/perfil">Perfil</Link>
               <button className="btn-logout" onClick={() => setShowPopup(true)}>
                 Cerrar Sesión

@@ -1,6 +1,6 @@
 import type { Food } from "../../types/foodResponse";
 
-export default function ProductHeader({ product }: { product: Food }) {
+export default function ProductHeader({ product, newPrice }: { product: Food; newPrice: number }) {
   return (
     <>
       <div className="image-placeholder">
@@ -15,7 +15,7 @@ export default function ProductHeader({ product }: { product: Food }) {
       <p>{product.description}</p>
 
       <h3>Precio Cambiante</h3>
-      <p>{product.price.toFixed(2)}€</p>
+      <p>{newPrice.toFixed(2)}€</p>
     </>
   );
 }

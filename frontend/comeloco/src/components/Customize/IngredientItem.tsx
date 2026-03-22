@@ -6,7 +6,7 @@ interface Props {
   onQuantityChange: (id: number, newQty: number) => void;
 }
 
-export default function IngredientItem({ ingredient, onQuantityChange }: Props) {
+export default function IngredientItem({ ingredient, onQuantityChange}: Props) {
   return (
     <div className="ingredient-item">
       <h4 className="ingredient-title">{ingredient.name}</h4>

@@ -65,8 +65,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
+    localStorage.removeItem("cart");
     setTokenState(null);
     setRole(null);
+    
     navigate("/home");
   };
 

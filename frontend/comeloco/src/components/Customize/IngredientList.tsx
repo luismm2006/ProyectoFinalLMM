@@ -6,7 +6,7 @@ interface Props {
   onQuantityChange: (id: number, newQty: number) => void;
 }
 
-export default function IngredientList({ ingredients, onQuantityChange }: Props) {
+export default function IngredientList({ ingredients, onQuantityChange}: Props) {
   return (
     <div className="ingredients-list">
       {ingredients.length !== 0 ? ingredients.map((ing) => (

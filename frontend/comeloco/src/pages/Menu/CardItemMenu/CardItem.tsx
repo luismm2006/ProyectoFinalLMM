@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
 import "./CardItem.css";
 import { useAuth } from "../../../context/AuthContext";
+import type { CartItem } from "../../../types/cart";
 export default function CardItem( { product }: { product: Food }) {
     const navigate = useNavigate();
     const {token, role} = useAuth();
@@ -34,6 +35,22 @@ export default function CardItem( { product }: { product: Food }) {
                   <button
                     className="btn-carrito"
                     disabled={product.stock === 0}
+                    onClick={() => {
+                      navigate("/cart");
+                      alert("Producto añadido al carrito con éxito");
+                      const cartItem : CartItem = {
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        image: product.image,
+                        time: new Date(),
+                        customizations: []
+                      };
+                      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+                      cart.push(cartItem);
+                      localStorage.setItem("cart", JSON.stringify(cart));  
+                    }}
                   >
                     Añadir al carrito
                   </button>
