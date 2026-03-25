@@ -15,7 +15,6 @@ export default function CardItem( { product }: { product: Food }) {
               <p className="product-name">{product.name}</p>
               <p className="product-price">{product.price} €</p>
 
-              {/* STOCK */}
               {product.stock === 0 ? (
                 <p className="stock-zero">SIN STOCK</p>
               ) : (
@@ -38,16 +37,16 @@ export default function CardItem( { product }: { product: Food }) {
                     onClick={() => {
                       navigate("/cart");
                       alert("Producto añadido al carrito con éxito");
+                      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
                       const cartItem : CartItem = {
-                        id: product.id,
+                        id: cart.length > 0 ? cart[cart.length - 1].id + 1 : 1,
+                        idFood: product.id,
                         name: product.name,
                         price: product.price,
                         quantity: 1,
                         image: product.image,
-                        time: new Date(),
-                        customizations: []
+                        ingredients: []
                       };
-                      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
                       cart.push(cartItem);
                       localStorage.setItem("cart", JSON.stringify(cart));  
                     }}

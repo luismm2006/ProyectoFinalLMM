@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect} from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import {jwtDecode} from "jwt-decode";
-import type { JwtPayload } from "../types/types";
+import type { JwtPayload } from "../types/auth";
 interface AuthContextType {
   token: string | null;
   setToken: (token: string) => void;

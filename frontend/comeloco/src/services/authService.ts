@@ -1,5 +1,4 @@
-import { useState } from "react";
-import type { LoginInputs, LoginResponse, RegisterInputs, RegisterResponse } from "../types/types";
+import type { LoginInputs, LoginResponse, RegisterInputs, RegisterResponse } from "../types/auth";
 
 
 

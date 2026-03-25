@@ -1,7 +1,7 @@
 ﻿import "./Login.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import{ useForm, type SubmitHandler } from "react-hook-form"
-import type { LoginInputs } from "../../types/types";
+import type { LoginInputs } from "../../types/auth";
 import { useState } from "react";
 import { postLogin } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";

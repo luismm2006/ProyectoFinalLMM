@@ -1,25 +1,21 @@
-import { useEffect, useState } from "react";
-import type { CartItem } from "../../types/cart";
+import { PopUp } from "../../components/PopUp/PopUp";
 import "./Cart.css";
-
+import { useCart } from "./hooks/useCart";
 export default function CartPage() {
-  const [cart, setCart] = useState<CartItem[]>([]);
-
-  useEffect(() => {
-    const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");
-    setCart(savedCart);
-  }, []);
-
-  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-
-  const handleDelete = (item: CartItem) => {    
-    const updatedCart = cart.filter(cartItem => cartItem.time !== item.time);
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
-  };
-
+  const { cart, total, handleDelete, handlePay, showPopup, message} = useCart();
+  const optionsPopup = {
+    text: "¡Compra realizada!",
+    route: "/menu",
+    visible: true,
+    message
+  }
+  
   return (
     <div className="cart-container">
+      {showPopup
+        ? <PopUp text={optionsPopup.text} route={optionsPopup.route} visible={optionsPopup.visible} message={optionsPopup.message} />
+        : null
+      }
       <h1>Carrito</h1>
 
       {cart.length === 0 ? (
@@ -41,7 +37,18 @@ export default function CartPage() {
                   <p className="cart-name">{item.name}</p>
                   <p className="cart-price">{item.price.toFixed(2)} €</p>
                 </div>
-
+                  {item.ingredients.length > 0 && (
+                    <div className="cart-ingredients">
+                      <p>Ingredientes:</p>
+                      <ul>
+                        {item.ingredients.map((ing, key) => (
+                          <li key={key}>
+                            {ing.name} ({ing.quantity})
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 <div className="cart-quantity">
                   <button onClick={() => handleDelete(item)}>-</button>
                   <span>{item.quantity}</span>
@@ -55,7 +62,7 @@ export default function CartPage() {
             <span>{total.toFixed(2)} €</span>
           </div>
 
-          <button className="pay-btn">Pagar ahora</button>
+          <button className="pay-btn" onClick={handlePay}>Pagar ahora</button>
         </div>
       )}
     </div>

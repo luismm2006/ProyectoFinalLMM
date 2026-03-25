@@ -1,6 +1,6 @@
 ﻿import "./Register.css";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { RegisterInputs } from "../../types/types";
+import type { RegisterInputs } from "../../types/auth";
 import { Link, useNavigate } from "react-router-dom";
 import { postRegister } from "../../services/authService";
 import { useState } from "react";
