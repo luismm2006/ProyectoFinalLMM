@@ -6,8 +6,9 @@ import { postRegister } from "../../services/authService";
 import { useState } from "react";
 
 export default function Register() {
-  const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterInputs>();
+  const { register, handleSubmit, watch, formState: { errors }, reset } = useForm<RegisterInputs>();
   const [error, setError] = useState<string>("");
+  const navigate = useNavigate();
 
   const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
     try {
@@ -15,6 +16,8 @@ export default function Register() {
 
       await postRegister(data);
 
+      navigate("/login");
+      reset();
 
     } catch (error) {
       if (error instanceof Error) {
