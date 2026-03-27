@@ -42,6 +42,37 @@
   gap: 15px;
 }
 
+/* Ingredientes */
+/* INGREDIENTES */
+.cart-ingredients {
+  margin-top: 10px;
+}
+
+.cart-ingredients-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.cart-ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient-chip {
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  color: #333;
+  display: inline-block;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
 /* IMAGEN */
 
 .cart-img-placeholder {

@@ -6,7 +6,6 @@ import type { IngredientCustomResponse } from "../../../types/ingredient";
 import { getFoodById } from "../../../services/foodService";
 import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
 import type { CartItem } from "../../../types/cart";
-import { PopUp } from "../../../components/PopUp/PopUp";
 
 export const useCustomize = () => {
   const { id } = useParams();

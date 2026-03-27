@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { getAllCategories} from "../../services/categoryService";
 import type { CategoryResponse } from "../../types/category";
 import { useMenu } from "./Hooks/useMenu";
+import { PopUp } from "../../components/PopUp/PopUp";
 
 export default function Menu() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export default function Menu() {
   const [category, setCategory] = useState<CategoryResponse>({id: 0, name: "Todos"});
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   
-  const { handleGetFoodByCategory, handleGetAllFood } = useMenu({ setProducts, setError });
+  const { handleGetFoodByCategory, handleGetAllFood, handleAddToCart, showPopup, optionsPopup } = useMenu({ setProducts, setError });
 
   const {token, role} = useAuth();
 
@@ -108,12 +109,13 @@ export default function Menu() {
       <div className="products-grid">
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
-            <CardItem key={product.id} product={product} /> 
+            <CardItem key={product.id} product={product} handleAddToCart={handleAddToCart} />
           ))
         ) : (
           <p className="no-results">No hay productos que coincidan.</p>
         )}
       </div>
+      {showPopup && (<PopUp text={optionsPopup.text} route={optionsPopup.route} visible={optionsPopup.visible} message={optionsPopup.message} />)}
       {error && <p className="error">{error}</p>}
     </div>
   );

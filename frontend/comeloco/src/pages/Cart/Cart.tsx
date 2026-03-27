@@ -39,14 +39,14 @@ export default function CartPage() {
                 </div>
                   {item.ingredients.length > 0 && (
                     <div className="cart-ingredients">
-                      <p>Ingredientes:</p>
-                      <ul>
+                      <p className="cart-ingredients-title">Ingredientes:</p>
+                      <div className="cart-ingredients-list">
                         {item.ingredients.map((ing, key) => (
-                          <li key={key}>
-                            {ing.name} ({ing.quantity})
-                          </li>
+                          <span key={key} className="ingredient-chip">
+                            {ing.name} ×{ing.quantity}
+                          </span>
                         ))}
-                      </ul>
+                      </div>
                     </div>
                   )}
                 <div className="cart-quantity">

@@ -2,10 +2,15 @@ import { useNavigate } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
 import "./CardItem.css";
 import { useAuth } from "../../../context/AuthContext";
-import type { CartItem } from "../../../types/cart";
-export default function CardItem( { product }: { product: Food }) {
+
+interface CardItemProps {
+  product: Food;
+  handleAddToCart: (product: Food) => void;
+}
+
+export default function CardItem({ product, handleAddToCart }: CardItemProps) {
     const navigate = useNavigate();
-    const {token, role} = useAuth();
+    const { token, role } = useAuth();
     
     return (
         <div key={product.id} className="product-card">
@@ -34,22 +39,7 @@ export default function CardItem( { product }: { product: Food }) {
                   <button
                     className="btn-carrito"
                     disabled={product.stock === 0}
-                    onClick={() => {
-                      navigate("/cart");
-                      alert("Producto añadido al carrito con éxito");
-                      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-                      const cartItem : CartItem = {
-                        id: cart.length > 0 ? cart[cart.length - 1].id + 1 : 1,
-                        idFood: product.id,
-                        name: product.name,
-                        price: product.price,
-                        quantity: 1,
-                        image: product.image,
-                        ingredients: []
-                      };
-                      cart.push(cartItem);
-                      localStorage.setItem("cart", JSON.stringify(cart));  
-                    }}
+                    onClick={async () => await handleAddToCart(product)}
                   >
                     Añadir al carrito
                   </button>
