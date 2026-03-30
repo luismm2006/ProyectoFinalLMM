@@ -69,6 +69,7 @@ export const useCustomize = () => {
       price: newPrice!,
       quantity: 1,
       image: product!.image,
+      type: "CUSTOM",
       ingredients: ingredients.filter(ing => ing.quantity > 0)
     };
     cart.push(cartItem);

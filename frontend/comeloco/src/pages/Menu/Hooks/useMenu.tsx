@@ -14,12 +14,12 @@ interface useMenuType {
 export const useMenu = ({ setProducts, setError }: useMenuType) => {
   const { token } = useAuth();
   const [showPopup, setShowPopup] = useState(false);
-    const [optionsPopup, setOptionsPopup] = useState({
-      text: "",
-      message: "",
-      route: "",
-      visible: false
-    });
+  const [optionsPopup, setOptionsPopup] = useState({
+    text: "",
+    message: "",
+    route: "",
+    visible: false
+  });
   const handleGetFoodByCategory = async (categoryId: Number) => {   
     try {
       const data : Food[] = await getFoodByCategory(categoryId);
@@ -55,6 +55,7 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
         price: product.price,
         quantity: 1,
         image: product.image,
+        type: "FOOD",
         ingredients: ingredients
       };
       cart.push(cartItem);

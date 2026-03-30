@@ -4,7 +4,8 @@ export async function postPurchaseInvoice(cartItems : CartItem[], token: string)
     const payload = cartItems.map(item => ({
         idFood: item.idFood,
         quantity: item.quantity,
-        price: item.price
+        price: item.price,
+        type: item.type
     }));
     const res  = await fetch(URL + "create/order", {
         method: "POST", 

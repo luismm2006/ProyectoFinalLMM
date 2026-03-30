@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-    import { useAuth } from "../../../context/AuthContext";
+import { useAuth } from "../../../context/AuthContext";
 import type { CartItem } from "../../../types/cart";
 import { postPurchaseInvoice } from "../../../services/cartService";
 export const useCart = () => {
- const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
   const { token } = useAuth();
   const [message, setMessage] = useState<string>("");
   const [showPopup, setShowPopup] = useState(false);
