@@ -21,14 +21,16 @@ function App() {
             <Routes>
               <Route path='/login' element={<PublicRoute><Login/></PublicRoute>}></Route>
               <Route path='/register' element={<PublicRoute><Register/></PublicRoute>}></Route>
-               <Route element={<Layout />}>
+
+              <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/home" element={<HomePage />} />
-                {/* aquí irán carta, ofertas, carrito, perfil, etc */}
                 <Route path="/menu" element={<Menu />} />
+
                 <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
                 <Route path="/cart" element={<PrivateRoute><CartPage /></PrivateRoute>} />
                 <Route path='/history' element={<PrivateRoute><History/></PrivateRoute>}/>
+
                 <Route path='*' element={<HomePage />} />
               </Route>
             </Routes>

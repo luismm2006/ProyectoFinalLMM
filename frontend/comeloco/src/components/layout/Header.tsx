@@ -24,6 +24,7 @@ export default function Header() {
           {token ? (
             <>
               <Link to="/cart">Carrito</Link>
+              <Link to="/history">Historial</Link>
               <Link to="/perfil">Perfil</Link>
               <button className="btn-logout" onClick={() => setShowPopup(true)}>
                 Cerrar Sesión

@@ -13,6 +13,9 @@ export const useHistory = () => {
         const fetchHistory = async () => {
             try{
                 const res = await getHistory(token);
+                const sorted = res.sort(
+                    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+                );
                 setHistoryResponse(res);
             } catch (error) {
                 if (error instanceof Error) {
