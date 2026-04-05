@@ -7,7 +7,7 @@ export interface CartItem {
   price: number;
   quantity: number;
   image?: string;
-  type : "CUSTOM" | "FOOD" | "OFFER";
+  type : "CUSTOM" | "FOOD";
   ingredients: IngredientCustomResponse[];
 }
 

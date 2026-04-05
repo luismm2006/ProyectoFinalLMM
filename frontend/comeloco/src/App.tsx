@@ -11,6 +11,7 @@ import Customize from './pages/Menu/Customize/Customize'
 import PrivateRoute from './routes/PrivateRoute'
 import CartPage from './pages/Cart/Cart'
 import History from './pages/History/History'
+import MenuOffer from './pages/MenuOffer/MenuOffer'
 
 function App() {
 
@@ -26,10 +27,12 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/home" element={<HomePage />} />
                 <Route path="/menu" element={<Menu />} />
+                <Route path='/offer' element={<MenuOffer />} />
 
                 <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
                 <Route path="/cart" element={<PrivateRoute><CartPage /></PrivateRoute>} />
                 <Route path='/history' element={<PrivateRoute><History/></PrivateRoute>}/>
+                
 
                 <Route path='*' element={<HomePage />} />
               </Route>

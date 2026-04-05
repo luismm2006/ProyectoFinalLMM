@@ -19,7 +19,7 @@ export default function Header() {
         <nav>
           <Link to="/">Inicio</Link>
           <Link to="/menu">Carta</Link>
-          <Link to="/oferts">Ofertas</Link>
+          <Link to="/offer">Ofertas</Link>
 
           {token ? (
             <>
