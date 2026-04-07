@@ -14,10 +14,18 @@ export const useCart = () => {
     setCart(savedCart);
   }, []);
 
-  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const totalPrice = cart
+    .filter(item => item.type !== "OFFER")
+    .reduce((acc, item) => acc + (item.price! * item.quantity), 0);
+
+  const totalPoints = cart
+    .filter(item => item.type === "OFFER")
+    .reduce((acc, item) => acc + (item.pointsCost! * item.quantity), 0);
 
   const handleDelete = (item: CartItem) => {    
-    const updatedCart = cart.filter(cartItem => cartItem.id !== item.id);
+    const updatedCart = cart.filter(
+      cartItem => !(cartItem.id === item.id && cartItem.type === item.type)
+    );
     setCart(updatedCart);
     localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
@@ -32,7 +40,8 @@ export const useCart = () => {
 
   return {
     cart,
-    total,
+    totalPrice,
+    totalPoints,
     handleDelete,
     handlePay,
     message,

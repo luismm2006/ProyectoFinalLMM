@@ -2,7 +2,7 @@ import { PopUp } from "../../components/PopUp/PopUp";
 import "./Cart.css";
 import { useCart } from "./hooks/useCart";
 export default function CartPage() {
-  const { cart, total, handleDelete, handlePay, showPopup, message} = useCart();
+  const { cart, totalPrice, totalPoints, handleDelete, handlePay, showPopup, message} = useCart();
   const optionsPopup = {
     text: "¡Compra realizada!",
     route: "/menu",
@@ -35,20 +35,24 @@ export default function CartPage() {
 
                 <div className="cart-info">
                   <p className="cart-name">{item.name}</p>
-                  <p className="cart-price">{item.price.toFixed(2)} €</p>
+                  {item.type === "OFFER" ? (
+                    <p className="cart-price">{item.pointsCost} ComePuntos</p>
+                  ) : (
+                    <p className="cart-price">{item.price!.toFixed(2)} €</p>
+                  )}
                 </div>
-                  {item.ingredients.length > 0 && (
+                  {item.type !== "OFFER" ? item.ingredients!.length > 0 && (
                     <div className="cart-ingredients">
                       <p className="cart-ingredients-title">Ingredientes:</p>
                       <div className="cart-ingredients-list">
-                        {item.ingredients.map((ing, key) => (
+                        {item.ingredients!.map((ing, key) => (
                           <span key={key} className="ingredient-chip">
                             {ing.name} ×{ing.quantity}
                           </span>
                         ))}
                       </div>
                     </div>
-                  )}
+                  ) : ""}
                 <div className="cart-quantity">
                   <button onClick={() => handleDelete(item)}>-</button>
                   <span>{item.quantity}</span>
@@ -58,8 +62,11 @@ export default function CartPage() {
           </div>
 
           <div className="cart-total">
-            <p>Precio total</p>
-            <span>{total.toFixed(2)} €</span>
+            <p>Precio a pagar:</p>
+            <span>{totalPrice.toFixed(2)} €</span>
+            
+            <p>Puntos a pagar:</p>
+            <span>{totalPoints} ComePuntos</span>
           </div>
 
           <button className="pay-btn" onClick={handlePay}>Pagar ahora</button>

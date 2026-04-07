@@ -27,7 +27,7 @@ export default function CardItemOffer({ offer, handleAddToCart }: CardItemOfferP
                 <button
                   className="btn-carrito"
                   disabled={offer.stock === 0}
-                  onClick={async () => await handleAddToCart(offer)}
+                  onClick={() => handleAddToCart(offer)}
                 >
                   Añadir al carrito
                 </button>

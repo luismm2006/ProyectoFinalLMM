@@ -2,14 +2,17 @@ import type { IngredientCustomResponse } from "./ingredient";
 
 export interface CartItem {
   id: number;
-  idFood: number;
+  idFood?: number;
+  idOffer?: number;
   name: string;
-  price: number;
+  price?: number;
   quantity: number;
   image?: string;
-  type : "CUSTOM" | "FOOD";
-  ingredients: IngredientCustomResponse[];
+  pointsCost?: number;
+  type : "CUSTOM" | "FOOD" | "OFFER";
+  ingredients?: IngredientCustomResponse[];
 }
+
 
 export interface PurchaseInvoiceResponse {
   message: string;

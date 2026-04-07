@@ -2,11 +2,14 @@ import type { CartItem, PurchaseInvoiceResponse } from "../types/cart";
 const URL = "http://localhost:8080/api/";
 export async function postPurchaseInvoice(cartItems : CartItem[], token: string) : Promise<PurchaseInvoiceResponse> {
     const payload = cartItems.map(item => ({
-        idFood: item.idFood,
+        idFood: item.idFood ?? null,
+        idOffer: item.idOffer ?? null,
         quantity: item.quantity,
-        price: item.price,
+        price: item.price ?? null,
+        pointsCost: item.pointsCost ?? null,
         type: item.type
     }));
+
     const res  = await fetch(URL + "create/order", {
         method: "POST", 
         headers: { 
