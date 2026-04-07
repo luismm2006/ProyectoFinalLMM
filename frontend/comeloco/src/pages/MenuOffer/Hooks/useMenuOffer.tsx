@@ -10,7 +10,6 @@ interface useMenuType {
 }
 
 export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
-  const { token } = useAuth();
   const [showPopup, setShowPopup] = useState(false);
   const [optionsPopup, setOptionsPopup] = useState({
     text: "",

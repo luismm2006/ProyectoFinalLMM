@@ -34,8 +34,10 @@ export default function History() {
                     </div>
 
                     <div className="history-right">
-                        <p><strong>Pago total:</strong> {hR.totalPrice} €</p>
+                        <p><strong>Pago precio total:</strong> {hR.totalPrice} €</p>
+                        <p><strong>Pago puntos total:</strong> {hR.pointsUsed}</p>
                         <p><strong>Puntos obtenidos:</strong> {hR.totalPoints}</p>
+
                     </div>
 
                 </div>

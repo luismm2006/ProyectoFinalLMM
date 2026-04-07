@@ -5,11 +5,10 @@ export async function postPurchaseInvoice(cartItems : CartItem[], token: string)
         idFood: item.idFood ?? null,
         idOffer: item.idOffer ?? null,
         quantity: item.quantity,
-        price: item.price ?? null,
-        pointsCost: item.pointsCost ?? null,
+        price: item.price ?? 0,
+        pointsCost: item.pointsCost ?? 0,
         type: item.type
     }));
-
     const res  = await fetch(URL + "create/order", {
         method: "POST", 
         headers: { 

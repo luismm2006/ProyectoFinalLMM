@@ -3,6 +3,7 @@ export interface HistoryResponse {
   date: string;        
   totalPrice: number;
   totalPoints: number;
+  pointsUsed: number;
   orderProductDTO: OrderProduct[];
 }
 
