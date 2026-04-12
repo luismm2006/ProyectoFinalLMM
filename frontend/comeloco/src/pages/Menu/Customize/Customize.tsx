@@ -8,8 +8,13 @@ import { PopUp } from "../../../components/PopUp/PopUp";
 
 export default function Customize() {
   const { product, newPrice, navigate, ingredients, error, updateQuantity, handleAddToCart, showPopup, optionsPopup } = useCustomize();
-  if (!product) return <p>Cargando...</p>;
-
+  if (!product) {
+    return (
+      <div className="personalizar-container">
+        <p className="error">{error || "Producto no encontrado"}</p>
+      </div>
+    );
+  }
   return (
     <div className="personalizar-container">
       {/* Encabezado del producto */}

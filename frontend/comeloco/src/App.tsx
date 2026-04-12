@@ -12,6 +12,7 @@ import PrivateRoute from './routes/PrivateRoute'
 import CartPage from './pages/Cart/Cart'
 import History from './pages/History/History'
 import MenuOffer from './pages/MenuOffer/MenuOffer'
+import Profile from './pages/Profile/Profile'
 
 function App() {
 
@@ -32,7 +33,7 @@ function App() {
                 <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
                 <Route path="/cart" element={<PrivateRoute><CartPage /></PrivateRoute>} />
                 <Route path='/history' element={<PrivateRoute><History/></PrivateRoute>}/>
-                
+                <Route path='/profile' element={<PrivateRoute><Profile/></PrivateRoute>}></Route>
 
                 <Route path='*' element={<HomePage />} />
               </Route>

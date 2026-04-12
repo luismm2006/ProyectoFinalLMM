@@ -1,4 +1,3 @@
-import { useAuth } from "../../../context/AuthContext";
 import { useState } from "react";
 import type { CartItemOffer, OfferResponse } from "../../../types/offer";
 import { getAllOffer } from "../../../services/offerService";

@@ -222,6 +222,23 @@
 }
 
 /* ---------------------- */
+/*     FECHA EXPIRADA     */
+/* ---------------------- */
+
+.offer-expired {
+  opacity: 0.5;
+  filter: grayscale(100%);
+  border: 2px solid #b30000;
+}
+
+.offer-expired-text {
+  color: #b30000;
+  font-weight: bold;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* ---------------------- */
 /*      RESPONSIVE        */
 /* ---------------------- */
 

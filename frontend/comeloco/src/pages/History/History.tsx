@@ -6,7 +6,7 @@ export default function History() {
     const { historyResponse, error } = useHistory();
     const [showAll, setShowAll] = useState(false);
 
-    if (error) return <p>Error: {error}</p>;
+    if (error) return <p className="empty-history">{error}</p>;
 
     const visibleHistory = showAll ? historyResponse : historyResponse.slice(0, 3);
 
