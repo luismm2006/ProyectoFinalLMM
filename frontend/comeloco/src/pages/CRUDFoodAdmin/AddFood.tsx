@@ -1,0 +1,166 @@
+import "./AddFood.css";
+import { useAddFood } from "./Hooks/useAddFood";
+export default function AddFood() {
+
+  const {
+    categories,
+    ingredients,
+    form,
+    offerForm,
+    categorySelect,
+    selectedIngredients,
+    isOffer,
+    error,
+    validationError,
+    handleChange,
+    handleOfferChange,
+    handleIngredientToggle,
+    setCategorySelect,
+    setIsOffer,
+    handleCreate
+  } = useAddFood();
+
+  return (
+    <div className="create-product-container">
+      <h1>Crear Producto</h1>
+      {validationError && (
+        <p className="error-message">{validationError}</p>
+      )}
+
+      {/* CATEGORÍA */}
+      <label>Categoría del producto</label>
+      <select value={categorySelect} onChange={(e) => setCategorySelect(e.target.value)}>
+        <option value="">--Selecciona la categoría--</option>
+        {categories.map((cat) => (
+            <option key={cat.id} value={cat.name}>{cat.name}</option>
+        ))}
+      </select>
+
+      {/* INPUTS FIJOS */}
+      
+        <div className="product-inputs">
+          <label>Nombre</label>
+          <input
+            type="text"
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+          />
+
+          <label>Precio</label>
+          <input
+            type="number"
+            name="price"
+            value={form.price}
+            onChange={handleChange}
+          />
+
+          <label>Cantidad en almacén</label>
+          <input
+            type="number"
+            name="stock"
+            value={form.stock}
+            onChange={handleChange}
+          />
+
+          <label>Descripción</label>
+          <input
+            type="text"
+            name="description"
+            value={form.description}
+            onChange={handleChange}
+          />
+        </div>
+        {(categorySelect === "Bebida" || categorySelect === "Patatas") && (
+          <div className="ingredients-box">
+            <p>No hay ingredientes disponibles</p>
+          </div>
+        )}
+        {categorySelect !== "Bebida" && categorySelect !== "Patatas" && categorySelect !== "" && (
+          <>
+            <div className="ingredients-box">
+              <h3>Ingredientes</h3>
+
+              {ingredients.length === 0 && <p>No hay ingredientes disponibles</p>}
+
+              <div className="ingredients-list">
+                {ingredients.map((ing) => (
+                  <label key={ing.id} className="ingredient-item">
+                    <input
+                      type="checkbox"
+                      checked={selectedIngredients.includes(ing.id)}
+                      onChange={() => handleIngredientToggle(ing.id)}
+                    />
+                    {ing.name}
+                  </label>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+      {/* OFERTA */}
+      <h3>En oferta</h3>
+
+      <label>
+        <input
+          type="radio"
+          name="offer"
+          checked={isOffer === true}
+          onChange={() => setIsOffer(true)}
+        />
+        Sí
+      </label>
+
+      <label>
+        <input
+          type="radio"
+          name="offer"
+          checked={isOffer === false}
+          onChange={() => setIsOffer(false)}
+        />
+        No
+      </label>
+
+      {/* INPUTS DE OFERTA */}
+      {isOffer && (
+        <div className="offer-inputs">
+          <label>Nombre de la oferta</label>
+          <input
+            type="text"
+            name="offerName"
+            value={offerForm.offerName}
+            onChange={handleOfferChange}
+          />
+
+          <label>Fecha inicio</label>
+          <input
+            type="date"
+            name="startDate"
+            value={offerForm.startDate}
+            onChange={handleOfferChange}
+          />
+
+          <label>Fecha fin</label>
+          <input
+            type="date"
+            name="endDate"
+            value={offerForm.endDate}
+            onChange={handleOfferChange}
+          />
+
+          <label>Coste de puntos</label>
+          <input
+            type="number"
+            name="pointsCost"
+            value={offerForm.pointsCost}
+            onChange={handleOfferChange}
+          />
+        </div>
+      )}
+        <div className="personalizar-buttons">
+            <button className="btn-add" onClick={handleCreate}>Crear</button>
+            <button className="btn-back" onClick={() => window.history.back()}>Volver</button>
+        </div>
+    </div>
+  );
+}

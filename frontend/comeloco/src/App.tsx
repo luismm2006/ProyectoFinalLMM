@@ -13,6 +13,8 @@ import CartPage from './pages/Cart/Cart'
 import History from './pages/History/History'
 import MenuOffer from './pages/MenuOffer/MenuOffer'
 import Profile from './pages/Profile/Profile'
+import AdminRoute from './routes/AdminRoute'
+import AddFood from './pages/CRUDFoodAdmin/addFood'
 
 function App() {
 
@@ -35,6 +37,8 @@ function App() {
                 <Route path='/history' element={<PrivateRoute><History/></PrivateRoute>}/>
                 <Route path='/profile' element={<PrivateRoute><Profile/></PrivateRoute>}></Route>
 
+
+                <Route path='/addFood' element={<AdminRoute><AddFood/></AdminRoute>}></Route>
                 <Route path='*' element={<HomePage />} />
               </Route>
             </Routes>

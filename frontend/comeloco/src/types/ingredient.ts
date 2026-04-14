@@ -3,3 +3,7 @@ export interface IngredientCustomResponse {
   name: string;
   quantity: number;
 }
+export interface IngredientsResponse{
+  id: number;
+  name: string;
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import logo from "../../assets/LogoComeLoco.png";
       
 export default function Header() {
-  const { token, logout } = useAuth();
+  const { token, logout, role } = useAuth();
   const [showPopup, setShowPopup] = useState(false);
 
   return (
@@ -22,14 +22,23 @@ export default function Header() {
           <Link to="/offer">Ofertas</Link>
 
           {token ? (
-            <>
-              <Link to="/cart">Carrito</Link>
-              <Link to="/history">Historial</Link>
-              <Link to="/profile">Perfil</Link>
-              <button className="btn-logout" onClick={() => setShowPopup(true)}>
-                Cerrar Sesión
-              </button>
-            </>
+            role === "admin" ? (
+              <>
+                <Link to="/profile">Perfil</Link>
+                <button className="btn-logout" onClick={() => setShowPopup(true)}>
+                  Cerrar Sesión
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/cart">Carrito</Link>
+                <Link to="/history">Historial</Link>
+                <Link to="/profile">Perfil</Link>
+                <button className="btn-logout" onClick={() => setShowPopup(true)}>
+                  Cerrar Sesión
+                </button>
+              </>
+            )
           ) : (
             <>
               <Link className="btn-login" to="/login">Iniciar Sesión</Link>

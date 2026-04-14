@@ -99,7 +99,7 @@ export default function Menu() {
       </div>
         {token && role === "admin" && (
           <div className="admin-buttons">
-            <button className="btn-add" onClick={() => navigate("/add")}>
+            <button className="btn-add" onClick={() => navigate("/addFood")}>
               Añadir Producto
             </button>
           </div>
