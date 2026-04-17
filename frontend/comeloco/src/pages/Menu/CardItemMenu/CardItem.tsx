@@ -14,8 +14,14 @@ export default function CardItem({ product, handleAddToCart }: CardItemProps) {
     
     return (
         <div key={product.id} className="product-card">
+              <div className="image-placeholder">
+                {product.image ? (
+                  <img className="product-image" src={product.image} alt={product.name} />
+                ) : (
+                  <span>Imagen no disponible</span>
+                )}
+              </div>
 
-              <div className="image-placeholder">{product.image ? <img src={product.image} alt={product.name} /> : <span>Imagen no disponible</span>}</div>
 
               <p className="product-name">{product.name}</p>
               <p className="product-price">{product.price} €</p>
@@ -49,19 +55,19 @@ export default function CardItem({ product, handleAddToCart }: CardItemProps) {
                 <div className="product-buttons">
                   <button
                     className="admin-btn-detalles"
-                    onClick={() => navigate("/details/" + product.id)}
+                    onClick={() => navigate("/CRUDFood/details/" + product.id)}
                   >
                     Detalles
                   </button>
                   <button
                     className="admin-btn-eliminar"
-                    onClick={() => navigate("/delete/" + product.id)}
+                    onClick={() => navigate("/CRUDFood/delete/" + product.id)}
                   >
                     Eliminar
                   </button>
                   <button
                     className="admin-btn-editar"
-                    onClick={() => navigate("/edit/" + product.id)}
+                    onClick={() => navigate("/CRUDFood/edit/" + product.id)}
                   >
                     Editar
                   </button>

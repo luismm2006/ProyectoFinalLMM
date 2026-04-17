@@ -6,5 +6,5 @@ export interface Food {
   stock: number;
   image: string;
   description: string;
-  category: string;
+  categoryName: string;
 }

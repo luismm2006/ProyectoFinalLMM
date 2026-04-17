@@ -1,28 +1,31 @@
-import "./AddFood.css";
-import { useAddFood } from "./Hooks/useAddFood";
-export default function AddFood() {
+import "./CRUDFood.css";
+import { useFoodCRUD } from "./Hooks/useFoodCRUD";
+export default function CRUDFood() {
 
   const {
     categories,
     ingredients,
     form,
-    offerForm,
+
     categorySelect,
     selectedIngredients,
-    isOffer,
     error,
+    mode,
     validationError,
     handleChange,
-    handleOfferChange,
+
     handleIngredientToggle,
     setCategorySelect,
-    setIsOffer,
-    handleCreate
-  } = useAddFood();
+  
+    handleSubmit
+  } = useFoodCRUD();
 
   return (
     <div className="create-product-container">
-      <h1>Crear Producto</h1>
+      {mode === "add" && <h1>Crear producto</h1>}
+      {mode === "edit" && <h1>Editar producto</h1>}
+      {mode === "delete" && <h1>Eliminar producto</h1>}
+      {mode === "details" && <h1>Detalles del producto</h1>}
       {validationError && (
         <p className="error-message">{validationError}</p>
       )}
@@ -70,6 +73,20 @@ export default function AddFood() {
             value={form.description}
             onChange={handleChange}
           />
+          <label>Imagen (URL)</label>
+          <input
+            type="text"
+            name="image"
+            value={form.image}
+            onChange={handleChange}
+          />
+          {form.image && (
+            <img 
+              src={form.image} 
+              alt="Vista previa" 
+              className="preview-image"
+            />
+          )}
         </div>
         {(categorySelect === "Bebida" || categorySelect === "Patatas") && (
           <div className="ingredients-box">
@@ -98,7 +115,9 @@ export default function AddFood() {
             </div>
           </>
         )}
-      {/* OFERTA */}
+
+      {/*
+        OFERTA 
       <h3>En oferta</h3>
 
       <label>
@@ -121,7 +140,7 @@ export default function AddFood() {
         No
       </label>
 
-      {/* INPUTS DE OFERTA */}
+      INPUTS DE OFERTA 
       {isOffer && (
         <div className="offer-inputs">
           <label>Nombre de la oferta</label>
@@ -156,9 +175,12 @@ export default function AddFood() {
             onChange={handleOfferChange}
           />
         </div>
-      )}
+       */}
+      
         <div className="personalizar-buttons">
-            <button className="btn-add" onClick={handleCreate}>Crear</button>
+            {mode === "add" && <button className="btn-add" onClick={handleSubmit}>Crear</button>}
+            {mode === "edit" && <button className="btn-edit" onClick={handleSubmit}>Guardar cambios</button>}
+            {mode === "delete" && <button className="btn-delete" onClick={handleSubmit}>Eliminar</button>}
             <button className="btn-back" onClick={() => window.history.back()}>Volver</button>
         </div>
     </div>

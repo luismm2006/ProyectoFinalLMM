@@ -57,12 +57,6 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
         visible: true
       });
       setShowPopup(true);
-
-      setTimeout(() => {
-        logout();          
-        navigate("/login"); 
-      });
-
       return res;
     } catch (error) {
       if (error instanceof Error) {

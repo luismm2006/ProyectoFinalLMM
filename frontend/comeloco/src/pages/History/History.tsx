@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useHistory } from "./hooks/useHistory";
+import { useHistory } from "./Hooks/useHistory";
 import "./History.css";
 
 export default function History() {

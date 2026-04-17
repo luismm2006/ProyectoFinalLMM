@@ -3,18 +3,60 @@ import { useAuth } from "../../../context/AuthContext";
 import type { CategoryResponse } from "../../../types/category";
 import { getAllCategories } from "../../../services/categoryService";
 import { getAllIngredients } from "../../../services/ingredientsService";
-import type { IngredientsResponse } from "../../../types/ingredient";
+import type { IngredientCustomResponse, IngredientsResponse } from "../../../types/ingredient";
+import { useParams } from "react-router-dom";
+import type { Food } from "../../../types/foodResponse";
+import { getFoodById } from "../../../services/foodService";
+import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
 
-export const useAddFood = () => {
+export const useFoodCRUD = () => {
+    const { action, id } = useParams();
+    const mode = action;
     const { token, loading } = useAuth();
-
+    const [food, setFood] = useState<Food>();
+    
     const [categories, setCategories] = useState<CategoryResponse[]>([]);
     const [ingredients, setIngredients] = useState<IngredientsResponse[]>([]);
     const [error, setError] = useState("");
-
+    const [form, setForm] = useState({
+        name: "",
+        price: 0,
+        stock: 0,
+        description: "",
+        image: ""
+    });
+    const [categorySelect, setCategorySelect] = useState(""); 
+    const [selectedIngredients, setSelectedIngredients] = useState<number[]>([]);
     useEffect(()=>{
         if (loading) return;
         if(!token) return;
+        if(mode === "edit" || mode === "delete" || mode === "details"){
+            const fetchGetFood = async () => {
+                try {
+                    const res : Food = await getFoodById(id!);
+                    setFood(res);
+                    setForm(
+                        {
+                            name: res.name,
+                            price: res.price,
+                            stock: res.stock,
+                            description: res.description,
+                            image: res.image
+                        }
+                    )
+                    setCategorySelect(res.categoryName);
+                    const resIng : IngredientCustomResponse []= await getIngredientsFoodByFoodId(id!, token);
+                    setSelectedIngredients(resIng.map(i => i.id));
+                } catch (error) {
+                    if (error instanceof Error) {
+                    setError(error.message);
+                    } else {
+                    setError("Error desconocido");
+                    }
+                }
+            }
+            fetchGetFood();
+        }
         const fetchAddFood = async () => {
             try {
                 const res : CategoryResponse[] = await getAllCategories();
@@ -29,26 +71,12 @@ export const useAddFood = () => {
                 setError("Error desconocido");
                 }
             }
-
         }
         fetchAddFood();
-    }, [loading, token])
+    }, [loading, token, mode, id])
 
-    const [form, setForm] = useState({
-        name: "",
-        price: "",
-        stock: "",
-        description: ""
-    });
-    const [isOffer, setIsOffer] = useState(false);
-    const [offerForm, setOfferForm] = useState({
-        offerName: "",
-        startDate: "",
-        endDate: "",
-        pointsCost: ""
-    });
-    const [selectedIngredients, setSelectedIngredients] = useState<number[]>([]);
-    const [categorySelect, setCategorySelect] = useState(""); 
+    
+    
 
     // -----------------------------
     // MANEJAR CAMBIOS DEL PRODUCTO
@@ -56,14 +84,6 @@ export const useAddFood = () => {
     const handleChange = (e : React.ChangeEvent<HTMLInputElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
-
-    // -----------------------------
-    // MANEJAR CAMBIOS DE LA OFERTA
-    // -----------------------------
-    const handleOfferChange = (e : React.ChangeEvent<HTMLInputElement>) => {
-        setOfferForm({ ...offerForm, [e.target.name]: e.target.value });
-    };
-
 
     const handleIngredientToggle = (id: number) => {
         setSelectedIngredients((prev) =>
@@ -107,59 +127,35 @@ export const useAddFood = () => {
             }
         }
 
-        // VALIDACIONES DE OFERTA
-        if (isOffer) {
-            if (!offerForm.offerName.trim()) {
-                setValidationError("El nombre de la oferta es obligatorio.");
-                return false;
-            }
-
-            if (!offerForm.startDate) {
-                setValidationError("La fecha de inicio es obligatoria.");
-                return false;
-            }
-
-            if (!offerForm.endDate) {
-                setValidationError("La fecha de fin es obligatoria.");
-                return false;
-            }
-
-            if (offerForm.endDate < offerForm.startDate) {
-                setValidationError("La fecha de fin no puede ser anterior a la de inicio.");
-                return false;
-            }
-
-            if (!offerForm.pointsCost || Number(offerForm.pointsCost) <= 0) {
-                setValidationError("El coste de puntos debe ser mayor que 0.");
-                return false;
-            }
-        }
+        
     }
     // -----------------------------
     // CREAR PRODUCTO
     // -----------------------------
     const [validationError, setValidationError] = useState("");
-    const handleCreate = () => {
+    const handleSubmit = () => {
     
         if(!validate()) return;
-        
+        /*
+        if (mode === "add") → POST
+        if (mode === "edit") → PUT
+        if (mode === "delete") → DELETE
+        if (mode === "details") → no hace nada
+        */
     };
 
     return {
         categories,
         ingredients,
         form,
-        offerForm,
         categorySelect,
         selectedIngredients,
-        isOffer,
         error,
+        mode,
         validationError,
         handleChange,
-        handleOfferChange,
         handleIngredientToggle,
         setCategorySelect,
-        setIsOffer,
-        handleCreate
+        handleSubmit
     };
 };

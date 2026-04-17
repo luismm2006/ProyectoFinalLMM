@@ -35,6 +35,13 @@
   margin-bottom: 1rem;
 }
 
+.image-placeholder img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 /* ---------------------- */
 /*   TEXTO DEL PRODUCTO   */
 /* ---------------------- */
@@ -73,88 +80,14 @@
 /*        BOTONES         */
 /* ---------------------- */
 
-.offer-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.btn-carrito {
-  padding: 0.6rem;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-/* PERSONALIZAR */
-.btn-personalizar {
-  background: #FFD700;
-  border: 2px solid black;
-}
-
-.btn-personalizar:hover {
-  background: #e6b800;
-}
-
-/* AÑADIR AL CARRITO */
-.btn-carrito {
-  background: #00BFFF;
-  color: rgb(0, 0, 0);
-    border: 2px solid black;
-
-}
-
-.btn-carrito:hover {
-  background: #248eff;
-}
-
-/* DESHABILITADOS */
-.btn-carrito:disabled {
-  background: #999 !important;
-  border: 2px solid #666 !important;
-  color: #444 !important;
-  cursor: not-allowed !important;
-  opacity: 0.7;
-}
-
-/* ---------------------- */
-/*     BOTÓN ADMIN ADD    */
-/* ---------------------- */
-
-.admin-buttons {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 2rem;
-}
-
-.admin-buttons .btn-add {
-  background: #00BFFF;
-  color: rgb(0, 0, 0);
-  padding: 0.8rem 1.8rem;
+.offer-buttons button {
+  width: 100%;
+  padding: 10px; 
   border-radius: 10px;
   border: 3px solid black;
   font-weight: bold;
-  font-size: 1.1rem;
   cursor: pointer;
   transition: 0.2s;
-}
-
-.admin-buttons .btn-add:hover {
-  background: #28a428;
-}
-
-
-/* ---------------------- */
-/*   BOTONES ADMIN CARD   */
-/* ---------------------- */
-
-.product-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 1rem;
 }
 
 /* DETALLES */
@@ -203,6 +136,32 @@
 }
 
 /* ---------------------- */
+/*     BOTÓN ADMIN ADD    */
+/* ---------------------- */
+
+.admin-buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.admin-buttons .btn-add {
+  background: #00BFFF;
+  color: rgb(0, 0, 0);
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-buttons .btn-add:hover {
+  background: #0099cc;
+}
+
+/* ---------------------- */
 /*     SIN RESULTADOS     */
 /* ---------------------- */
 
@@ -213,6 +172,7 @@
   color: #777;
   margin-top: 2rem;
 }
+
 .no-offer {
   text-align: center;
   font-size: 1.4rem;

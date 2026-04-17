@@ -60,19 +60,19 @@ export default function CardItemOffer({ offer, handleAddToCart }: CardItemOfferP
         <div className="offer-buttons">
           <button
             className="admin-btn-detalles"
-            onClick={() => navigate("/details/" + offer.id)}
+            onClick={() => navigate("/CRUDOffer/details/" + offer.id)}
           >
             Detalles
           </button>
           <button
             className="admin-btn-eliminar"
-            onClick={() => navigate("/delete/" + offer.id)}
+            onClick={() => navigate("/CRUDOffer/delete/" + offer.id)}
           >
             Eliminar
           </button>
           <button
             className="admin-btn-editar"
-            onClick={() => navigate("/edit/" + offer.id)}
+            onClick={() => navigate("/CRUDOffer/edit/" + offer.id)}
           >
             Editar
           </button>

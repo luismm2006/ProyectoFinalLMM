@@ -1,0 +1,210 @@
+/* CONTENEDOR GENERAL */
+.create-product-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: "Poppins", sans-serif;
+}
+
+/* TÍTULO */
+.create-product-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* LABELS */
+.create-product-container label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* SELECT */
+.create-product-container select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.create-product-container select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* INPUTS */
+.create-product-container input[type="text"],
+.create-product-container input[type="number"],
+.create-product-container input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.create-product-container input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* SECCIÓN DE INPUTS DEL PRODUCTO */
+.product-inputs,
+.offer-inputs {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f7f7f7;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+/* TÍTULO DE OFERTA */
+.create-product-container h3 {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.error-message {
+  background: #ff4d4d;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+/* CHECKBOX */
+
+.ingredients-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f7f7f7;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.ingredients-box h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+
+/* RADIO BUTTONS */
+.create-product-container input[type="radio"] {
+  margin-right: 8px;
+}
+
+.personalizar-buttons {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;  
+  align-items: center;     
+  gap: 1rem;                
+}
+
+
+.btn-add {
+  background: #00BFFF;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-edit{
+  background: #FFD700;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-delete{
+  background: #FF4500;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-add:hover {
+  background: #0099cc;
+}
+
+.btn-delete:hover {
+  background: #d93636;
+}
+.btn-edit:hover {
+  background: #e6c200;
+}
+.btn-back {
+  background: #FF4500;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-back:hover {
+  background: #cc3600;
+}
+.preview-image {
+  width: 150px;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .create-product-container {
+    padding: 20px;
+  }
+
+  .create-product-container h1 {
+    font-size: 24px;
+  }
+}

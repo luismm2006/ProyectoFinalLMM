@@ -14,7 +14,8 @@ import History from './pages/History/History'
 import MenuOffer from './pages/MenuOffer/MenuOffer'
 import Profile from './pages/Profile/Profile'
 import AdminRoute from './routes/AdminRoute'
-import AddFood from './pages/CRUDFoodAdmin/addFood'
+import CRUDFood from './pages/CRUDFoodAdmin/CRUDFood'
+import CRUDOffer from './pages/CRUDOfferAdmin/CRUDOffer'
 
 function App() {
 
@@ -38,7 +39,10 @@ function App() {
                 <Route path='/profile' element={<PrivateRoute><Profile/></PrivateRoute>}></Route>
 
 
-                <Route path='/addFood' element={<AdminRoute><AddFood/></AdminRoute>}></Route>
+                <Route path='/CRUDFood/:action' element={<AdminRoute><CRUDFood/></AdminRoute>}></Route>
+                <Route path='/CRUDFood/:action/:id' element={<AdminRoute><CRUDFood/></AdminRoute>}></Route>
+                <Route path='/CRUDOffer/:action' element={<AdminRoute><CRUDOffer/></AdminRoute>}></Route>
+                <Route path='/CRUDOffer/:action/:id' element={<AdminRoute><CRUDOffer/></AdminRoute>}></Route>
                 <Route path='*' element={<HomePage />} />
               </Route>
             </Routes>
