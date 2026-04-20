@@ -14,7 +14,7 @@ export async function getAllFood() : Promise<Food[]> {
     return data;
 }
 
-export async function getFoodById(id: string) : Promise<Food> {
+export async function getFoodById(id: number) : Promise<Food> {
     const res  = await fetch(URL + "foods/" + id, {
         method: "GET", 
         headers: { "Content-Type": "application/json" }, 

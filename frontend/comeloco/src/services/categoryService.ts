@@ -17,7 +17,7 @@ export async function getAllCategories() : Promise<CategoryResponse[]> {
     return data;
 }
 
-export async function getFoodByCategory(id: Number) : Promise<Food[]> {
+export async function getFoodByCategory(id: number) : Promise<Food[]> {
     const res  = await fetch(URL + "categories/" + id + "/foods", {
         method: "GET", 
         headers: { "Content-Type": "application/json" }, 
@@ -30,7 +30,7 @@ export async function getFoodByCategory(id: Number) : Promise<Food[]> {
     return data;
 }
 
-export async function getOfferByCategory(id: Number) : Promise<OfferResponse[]> {
+export async function getOfferByCategory(id: number) : Promise<OfferResponse[]> {
     const res  = await fetch(URL + "categories/" + id + "/offers", {
         method: "GET", 
         headers: { "Content-Type": "application/json" }, 

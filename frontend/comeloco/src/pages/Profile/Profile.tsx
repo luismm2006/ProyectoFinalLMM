@@ -9,7 +9,7 @@ export default function Profile() {
   const [error, setError] = useState<string>("");
   const [form, setForm] = useState({ name: "", email: "" });
   
-  const { handleUpdateProfile, showPopup, optionsPopup } = useProfile({
+  const { handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup } = useProfile({
     setProfile,
     setError
   });
@@ -25,12 +25,16 @@ export default function Profile() {
 
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const updated = { ...form, [e.target.name]: e.target.value };
+    setForm(updated);
+    const errorMsg = validateForm(updated);
+    setFormError(errorMsg);
   };
 
   return (
     <div className="profile-container">
       <h1 className="profile-title">Mi perfil</h1>
+      {error && <p className="error">{error}</p>}
 
       <div className="profile-box">
         <div className="profile-header">
@@ -64,8 +68,9 @@ export default function Profile() {
           value={form.email ?? ""}
           onChange={handleChange}
         />
+        {formError && <p className="error">{formError}</p>}
 
-        <button className="btn-update" disabled={form.name === profile?.name && form.email === profile?.email} onClick={() => handleUpdateProfile(form)}>
+        <button className="btn-update" disabled={formError !== "" || (form.name === profile?.name && form.email === profile?.email)} onClick={() => handleUpdateProfile(form)}>
           Actualizar
         </button>
         {showPopup && (

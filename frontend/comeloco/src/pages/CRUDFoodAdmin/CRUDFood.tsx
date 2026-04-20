@@ -5,7 +5,7 @@ export default function CRUDFood() {
   const {
     categories,
     ingredients,
-    form,
+    formFood,
 
     categorySelect,
     selectedIngredients,
@@ -32,11 +32,12 @@ export default function CRUDFood() {
 
       {/* CATEGORÍA */}
       <label>Categoría del producto</label>
-      <select value={categorySelect} onChange={(e) => setCategorySelect(e.target.value)}>
+      <select value={categorySelect} onChange={(e) => setCategorySelect(e.target.value)} disabled={mode === "delete" || mode === "details"}>
         <option value="">--Selecciona la categoría--</option>
         {categories.map((cat) => (
             <option key={cat.id} value={cat.name}>{cat.name}</option>
         ))}
+        
       </select>
 
       {/* INPUTS FIJOS */}
@@ -46,43 +47,48 @@ export default function CRUDFood() {
           <input
             type="text"
             name="name"
-            value={form.name}
+            value={formFood.name}
             onChange={handleChange}
+            disabled={mode === "delete" || mode === "details"}
           />
 
           <label>Precio</label>
           <input
             type="number"
             name="price"
-            value={form.price}
+            value={formFood.price}
             onChange={handleChange}
+            disabled={mode === "delete" || mode === "details"}
           />
 
           <label>Cantidad en almacén</label>
           <input
             type="number"
             name="stock"
-            value={form.stock}
+            value={formFood.stock}
             onChange={handleChange}
+            disabled={mode === "delete" || mode === "details"}
           />
 
           <label>Descripción</label>
           <input
             type="text"
             name="description"
-            value={form.description}
+            value={formFood.description}
             onChange={handleChange}
+            disabled={mode === "delete" || mode === "details"}
           />
           <label>Imagen (URL)</label>
           <input
             type="text"
             name="image"
-            value={form.image}
+            value={formFood.image}
             onChange={handleChange}
+            disabled={mode === "delete" || mode === "details"}
           />
-          {form.image && (
+          {formFood.image && (
             <img 
-              src={form.image} 
+              src={formFood.image} 
               alt="Vista previa" 
               className="preview-image"
             />
@@ -107,6 +113,7 @@ export default function CRUDFood() {
                       type="checkbox"
                       checked={selectedIngredients.includes(ing.id)}
                       onChange={() => handleIngredientToggle(ing.id)}
+                      disabled={mode === "delete" || mode === "details"}
                     />
                     {ing.name}
                   </label>

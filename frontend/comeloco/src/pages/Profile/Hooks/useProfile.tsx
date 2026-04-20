@@ -12,7 +12,7 @@ interface useProfileType {
 export const useProfile = ({ setProfile, setError }: useProfileType) => {
   const { token, loading, logout } = useAuth();
   const navigate = useNavigate();
-
+  const [formError, setFormError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [optionsPopup, setOptionsPopup] = useState({
     text: "",
@@ -67,6 +67,17 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
       return null;
     }
   };
+  const validateForm = (form: { name: string; email: string })=> {
+    if (!form.name.trim() || !form.email.trim()) {
+      return "Todos los campos son obligatorios";
+    }
 
-  return { handleGetProfile, handleUpdateProfile, showPopup, optionsPopup };
+    if (!form.email.endsWith("@gmail.com")) {
+      return "El correo debe ser @gmail.com";
+    }
+
+    return "";
+  };
+
+  return { handleGetProfile, handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup };
 };

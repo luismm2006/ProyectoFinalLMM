@@ -4,8 +4,7 @@ import { useOfferCrud } from "./Hooks/useOfferCRUD";
 export default function CRUDOffer() {
   const {
     foods,
-    form,
-    offer,
+    formOffer,
     error,
     validationError,
     mode,
@@ -27,26 +26,30 @@ export default function CRUDOffer() {
       {/* SELECT FOOD */}
       <label>Producto asociado</label>
       <select
-        name="foodId"
-        value={form.foodId}
+        name="idFood"
+        value={formOffer.idFood}
         onChange={handleChange}
-        disabled={mode !== "add"}
-      >
+        disabled={mode === "delete" || mode === "details"}      
+        >
         <option value="">--Selecciona un producto--</option>
+        {console.log("foods ids:", foods.map(f => f.id))!}
+        {console.log("idFood:", formOffer.idFood)!}
+        {console.log("match:", foods.some(f => f.id.toString() === formOffer.idFood))!}
+          
         {foods.map((f) => (
           <option key={f.id} value={f.id}>
             {f.name}
           </option>
         ))}
       </select>
-
+      
       {/* CAMPOS DE LA OFERTA */}
       <div className="offer-inputs">
         <label>Nombre de la oferta</label>
         <input
           type="text"
           name="offerName"
-          value={form.offerName}
+          value={formOffer.offerName}
           onChange={handleChange}
           disabled={mode === "delete" || mode === "details"}
         />
@@ -55,7 +58,7 @@ export default function CRUDOffer() {
         <input
           type="date"
           name="startDate"
-          value={form.startDate}
+          value={formOffer.startDate}
           onChange={handleChange}
           disabled={mode === "delete" || mode === "details"}
         />
@@ -64,7 +67,7 @@ export default function CRUDOffer() {
         <input
           type="date"
           name="endDate"
-          value={form.endDate}
+          value={formOffer.endDate}
           onChange={handleChange}
           disabled={mode === "delete" || mode === "details"}
         />
@@ -73,7 +76,7 @@ export default function CRUDOffer() {
         <input
           type="number"
           name="pointsCost"
-          value={form.pointsCost}
+          value={formOffer.pointsCost}
           onChange={handleChange}
           disabled={mode === "delete" || mode === "details"}
         />

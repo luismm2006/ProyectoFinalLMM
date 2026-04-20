@@ -2,24 +2,22 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 
-import { getAllFood } from "../../../services/foodService";
+import { getAllFood, getFoodById } from "../../../services/foodService";
 /*import { getOfferById, createOffer, updateOffer, deleteOffer } from "../../../services/offerService";*/
 import type { Food } from "../../../types/foodResponse";
 import type { OfferResponse } from "../../../types/offer";
+import { getOfferById } from "../../../services/offerService";
 
 export const useOfferCrud = () => {
     const { action, id } = useParams();
     const mode = action;
     const navigate = useNavigate();
     const { token, loading } = useAuth();
-
     const [foods, setFoods] = useState<Food []>([]);
-    const [offer, setOffer] = useState<OfferResponse>();
     const [error, setError] = useState("");
     const [validationError, setValidationError] = useState("");
-
-    const [form, setForm] = useState({
-        foodId: "",
+    const [formOffer, setFormOffer] = useState({
+        idFood: "",
         offerName: "",
         startDate: "",
         endDate: "",
@@ -40,14 +38,12 @@ export const useOfferCrud = () => {
 
                 // si estamos editando, borrando o viendo detalles → cargar offer
                 if (mode !== "add") {
-                    const offerRes = await getOfferById(id!, token);
-                    setOffer(offerRes);
-
-                    setForm({
-                        foodId: offerRes.foodId.toString(),
-                        offerName: offerRes.offerName,
-                        startDate: offerRes.startDate,
-                        endDate: offerRes.endDate,
+                    const offerRes : OfferResponse = await getOfferById(Number(id), token);
+                    setFormOffer({
+                        idFood: offerRes.idFood.toString(),
+                        offerName: offerRes.name,
+                        startDate: offerRes.startDate.split("T")[0],
+                        endDate: offerRes.endDate.split("T")[0],
                         pointsCost: offerRes.pointsCost.toString()
                     });
                 }
@@ -65,7 +61,7 @@ export const useOfferCrud = () => {
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
     ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setFormOffer({ ...formOffer, [e.target.name]: e.target.value });
     };
 
 
@@ -73,32 +69,32 @@ export const useOfferCrud = () => {
     // VALIDACIÓN
     // -----------------------------
     const validate = () => {
-        if (!form.foodId) {
+        if (!formOffer.idFood) {
             setValidationError("Debes seleccionar un producto.");
             return false;
         }
 
-        if (!form.offerName.trim()) {
+        if (!formOffer.offerName.trim()) {
             setValidationError("El nombre de la oferta es obligatorio.");
             return false;
         }
 
-        if (!form.startDate) {
+        if (!formOffer.startDate) {
             setValidationError("La fecha de inicio es obligatoria.");
             return false;
         }
 
-        if (!form.endDate) {
+        if (!formOffer.endDate) {
             setValidationError("La fecha de fin es obligatoria.");
             return false;
         }
 
-        if (form.endDate < form.startDate) {
+        if (formOffer.endDate < formOffer.startDate) {
             setValidationError("La fecha de fin no puede ser anterior a la de inicio.");
             return false;
         }
 
-        if (!form.pointsCost || Number(form.pointsCost) <= 0) {
+        if (!formOffer.pointsCost || Number(formOffer.pointsCost) <= 0) {
             setValidationError("El coste de puntos debe ser mayor que 0.");
             return false;
         }
@@ -114,11 +110,11 @@ export const useOfferCrud = () => {
 
         try {
             if (mode === "add") {
-                await createOffer(form, token);
+                await createOffer(formOffer, token);
             }
 
             if (mode === "edit") {
-                await updateOffer(id!, form, token);
+                await updateOffer(id!, formOffer, token);
             }
 
             if (mode === "delete") {
@@ -133,8 +129,7 @@ export const useOfferCrud = () => {
 
     return {
         foods,
-        form,
-        offer,
+        formOffer,
         error,
         validationError,
         mode,

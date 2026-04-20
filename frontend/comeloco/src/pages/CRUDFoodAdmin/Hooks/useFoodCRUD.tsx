@@ -12,13 +12,11 @@ import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodSer
 export const useFoodCRUD = () => {
     const { action, id } = useParams();
     const mode = action;
-    const { token, loading } = useAuth();
-    const [food, setFood] = useState<Food>();
-    
+    const { token, loading } = useAuth();    
     const [categories, setCategories] = useState<CategoryResponse[]>([]);
     const [ingredients, setIngredients] = useState<IngredientsResponse[]>([]);
     const [error, setError] = useState("");
-    const [form, setForm] = useState({
+    const [formFood, setFormFood] = useState({
         name: "",
         price: 0,
         stock: 0,
@@ -34,8 +32,7 @@ export const useFoodCRUD = () => {
             const fetchGetFood = async () => {
                 try {
                     const res : Food = await getFoodById(id!);
-                    setFood(res);
-                    setForm(
+                    setFormFood(
                         {
                             name: res.name,
                             price: res.price,
@@ -82,7 +79,7 @@ export const useFoodCRUD = () => {
     // MANEJAR CAMBIOS DEL PRODUCTO
     // -----------------------------
     const handleChange = (e : React.ChangeEvent<HTMLInputElement>) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
+        setFormFood({ ...formFood, [e.target.name]: e.target.value });
     };
 
     const handleIngredientToggle = (id: number) => {
@@ -99,22 +96,22 @@ export const useFoodCRUD = () => {
             return false;
         }
 
-        if (!form.name.trim()) {
+        if (!formFood.name.trim()) {
             setValidationError("El nombre del producto es obligatorio.");
             return false;
         }
 
-        if (!form.price || Number(form.price) <= 0) {
+        if (!formFood.price || Number(formFood.price) <= 0) {
             setValidationError("El precio debe ser mayor que 0.");
             return false;
         }
 
-        if (!form.stock || Number(form.stock) < 0) {
+        if (!formFood.stock || Number(formFood.stock) < 0) {
             setValidationError("El stock no puede ser negativo.");
             return false;
         }
 
-        if (!form.description.trim()) {
+        if (!formFood.description.trim()) {
             setValidationError("La descripción es obligatoria.");
             return false;
         }
@@ -147,7 +144,7 @@ export const useFoodCRUD = () => {
     return {
         categories,
         ingredients,
-        form,
+        formFood,
         categorySelect,
         selectedIngredients,
         error,

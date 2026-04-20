@@ -1,5 +1,6 @@
 export interface OfferResponse {
   id: number;
+  idFood: number;
   name: string;
   image: string;
   stock: number;

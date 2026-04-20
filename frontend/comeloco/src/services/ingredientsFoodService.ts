@@ -2,7 +2,7 @@ import type { IngredientCustomResponse } from "../types/ingredient";
 
 const URL = "http://localhost:8080/api/";
 
-export async function getIngredientsFoodByFoodId(id: string, token: string): Promise<IngredientCustomResponse[]> {
+export async function getIngredientsFoodByFoodId(id: number, token: string): Promise<IngredientCustomResponse[]> {
     const res = await fetch(URL + "foods/" + id + "/ingredients", {
         method: "GET",
         headers: {
