@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import type { ProfileResponse, ProfileUpdateRequest } from "../../../types/profile";
 import { getProfile, putUpdateProfile } from "../../../services/profileService";
 import { useAuth } from "../../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 
 interface useProfileType {
   setProfile: (profile: ProfileResponse) => void;
@@ -10,8 +9,8 @@ interface useProfileType {
 }
 
 export const useProfile = ({ setProfile, setError }: useProfileType) => {
-  const { token, loading, logout } = useAuth();
-  const navigate = useNavigate();
+  const { token, loading } = useAuth();
+  const [loadingProfile, setLoadingProfile] = useState(false);
   const [formError, setFormError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [optionsPopup, setOptionsPopup] = useState({
@@ -25,13 +24,16 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
     try {
       const res: ProfileResponse = await getProfile(token!);
       setProfile(res);
+      setLoadingProfile(false);
       return res;
     } catch (error) {
-      if (error instanceof Error) {
-        setError(error.message);
-      } else {
-        setError("Error desconocido al traer el perfil");
+       if (error instanceof TypeError && error.message === "Failed to fetch") {
+        setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+        setLoadingProfile(false);
+        return null;
       }
+      setError(error instanceof Error ? error.message : "No se puede cargar el perfil en este momento.");
+      setLoadingProfile(false);
       return null;
     }
   };
@@ -40,6 +42,7 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
     if (loading) return;
     if (!token) return;
 
+    setLoadingProfile(true);
     handleGetProfile();
   }, [token, loading]);
 
@@ -59,11 +62,11 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
       setShowPopup(true);
       return res;
     } catch (error) {
-      if (error instanceof Error) {
-        setError(error.message);
-      } else {
-        setError("Error desconocido al actualizar el perfil");
+      if (error instanceof TypeError && error.message === "Failed to fetch") {
+        setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+        return null;
       }
+      setError(error instanceof Error ? error.message : "No se puede actualizar el perfil en este momento.");
       return null;
     }
   };
@@ -79,5 +82,5 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
     return "";
   };
 
-  return { handleGetProfile, handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup };
+  return { handleGetProfile, handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup, loadingProfile };
 };

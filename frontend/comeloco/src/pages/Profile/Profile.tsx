@@ -9,7 +9,7 @@ export default function Profile() {
   const [error, setError] = useState<string>("");
   const [form, setForm] = useState({ name: "", email: "" });
   
-  const { handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup } = useProfile({
+  const { handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup, loadingProfile } = useProfile({
     setProfile,
     setError
   });
@@ -23,7 +23,6 @@ export default function Profile() {
     }
   }, [profile]);
 
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updated = { ...form, [e.target.name]: e.target.value };
     setForm(updated);
@@ -31,10 +30,34 @@ export default function Profile() {
     setFormError(errorMsg);
   };
 
+  // Si hay error o está loading, mostrar loader y mensaje
+  if (loadingProfile || error) {
+    return (
+      <div className="profile-container">
+        <div className="loader-container">
+          <div className="dots">
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+          </div>
+          <div className="dots2">
+            <div className="dot2"></div>
+            <div className="dot2"></div>
+            <div className="dot2"></div>
+            <div className="dot2"></div>
+            <div className="dot2"></div>
+          </div>
+          <div className="circle"></div>
+        </div>
+        {error && <p className="error-message">{error}</p>}
+      </div>
+    );
+  }
   return (
     <div className="profile-container">
       <h1 className="profile-title">Mi perfil</h1>
-      {error && <p className="error">{error}</p>}
 
       <div className="profile-box">
         <div className="profile-header">

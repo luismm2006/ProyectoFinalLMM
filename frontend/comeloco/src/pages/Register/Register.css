@@ -1,193 +1,529 @@
 * {
+
   margin: 0;
+
   padding: 0;
+
   box-sizing: border-box;
+
 }
+
+ 
 
 /* Fondo completo */
+
 .register-container {
+
   height: 100vh;
+
   width: 100%;
-  background: url("../../assets/FondoLoginRegister.png"); /* Cambia por tu imagen */
+
+  background: url('../../assets/FondoLoginRegister.png');
+
   background-size: 500px;
+
   display: flex;
+
   justify-content: center;
+
   align-items: center;
+
   background-repeat: repeat;
+
   background-position: center;
+
 }
+
+ 
 
 /* Caja del register */
+
 .register-box {
+
   background: #f7f7f7;
+
   padding: 40px;
-  width: 550px;
+
+  width: 100%;
+
+  max-width: 550px;
+
   border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+
   display: flex;
+
   flex-direction: column;
+
   gap: 35px;
+
 }
+
+ 
 
 /* Título */
+
 .register-box h1 {
+
   text-align: center;
+
   margin-bottom: 10px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
 }
+
+ 
 
 .register-box form {
+
   display: flex;
+
   flex-direction: column;
-  gap: 20px; 
+
+  gap: 20px;
+
 }
+
+ 
 
 /* Inputs */
+
 .register-box input {
+
   padding: 10px;
+
   border-radius: 6px;
-  border: 3px solid #D8BFD8;
+
+  border: 3px solid #d8bfd8;
+
   font-size: 15px;
+
   font-family: Roboto;
+
 }
 
-/* Botón */
+ 
+
+/* BOTÓN REGISTRARSE */
+
 .register-btn {
-  margin-top: 10px;
+
   padding: 12px;
-  background-color: #FFD700;
+
+  background-color: #ffd700;
+
   color: black;
+
   border: 3px solid black;
+
   border-radius: 6px;
+
   font-size: 20px;
+
   cursor: pointer;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  width: 260px;
+
+  min-width: 260px;
+
+  margin: 0 auto;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 
 }
+
+ 
 
 .register-btn:hover {
-  background-color: #a4e8ff;
+
   background-color: #fdef9f;
+
   border: 3px solid rgb(138, 138, 138);
+
 }
 
-.register-text {
-  margin-top: 5px;
-  font-size: 16px;
-  text-align: center;
-  text-decoration: none;
-  color: black;
-  display: inline-block;
-  margin-left: auto;
-  margin-right: auto;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
+ 
 
-/*Texto label*/
-.label-text {
-  display: block;
-  width: 100%;
-  font-size: 20px;
-  text-align: center;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-/*Enlace login*/
-.login-text {
-  margin-top: 5px;
-  font-size: 16px;
-  text-align: center;
-  text-decoration: none;
-  color: black;
-  display: inline-block;
-  margin-left: auto;
-  margin-right: auto;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-.error { 
-  color: #e63946; 
-  font-size: 0.9rem;
-  margin-top: 4px; 
-  margin-bottom: 8px; 
-  font-weight: 500; 
-  animation: fadeIn 0.2s
-}
-.login-text:hover { 
-  color: rgb(138, 138, 138); 
-}
-/* Fondo oscuro semitransparente */
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: fadeIn 0.3s ease-in-out;
-  z-index: 999;
-}
-
-/* Caja del popup */
-.popup-box {
-  background: #ffffff;
-  padding: 25px 35px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  animation: scaleIn 0.25s ease-out;
-}
-
-.popup-box h2 {
-  color: #2a9d8f;
-  margin-bottom: 10px;
-}
-
-.popup-box p {
-  color: #555;
-  font-size: 0.95rem;
-}
-
-/* Animaciones popup*/
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-
-/*Mensaje de error*/
-.error {
-  color: #ff4d4d;             
-  font-size: 14px;             
-  text-align: center;          
-  margin-top: -10px;          
-  margin-bottom: -5px;     
-  font-weight: 600;          
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
+/* BOTÓN VOLVER */
 
 .back-btn {
-  display: block;          
-  width: fit-content;      
-  margin: 1rem auto 0;     
-  padding: 0.6rem 1.2rem;  
-  background-color: #D63A00;
-  color: rgb(0, 0, 0);
-  border: 3px solid black;
+
+  padding: 12px;
+
+  background-color: #d63a00;
+
+  color: black;
+
   text-decoration: none;
+
+  border: 3px solid black;
+
   border-radius: 6px;
-  transition: 0.2s;
-  font-weight: 600;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  width: 260px;
+
+  min-width: 260px;
+
+  margin: 0 auto;
+
+  display: block;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
 }
 
+ 
+
 .back-btn:hover {
+
   background-color: #e29a7b;
+
   border: 3px solid rgb(138, 138, 138);
+
+}
+
+ 
+
+.register-text {
+
+  margin-top: 5px;
+
+  font-size: 16px;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  color: black;
+
+  display: inline-block;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+ 
+
+/*Texto label*/
+
+.label-text {
+
+  display: block;
+
+  width: 100%;
+
+  font-size: 20px;
+
+  text-align: center;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+/*Enlace login*/
+
+.login-text {
+
+  margin-top: 5px;
+
+  font-size: 16px;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  color: black;
+
+  display: inline-block;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+.login-text:hover {
+
+  color: rgb(138, 138, 138);
+
+}
+
+ 
+
+/* Mensaje de error */
+
+.error {
+
+  color: #ff4d4d;
+
+  font-size: 14px;
+
+  text-align: center;
+
+  margin-top: -10px;
+
+  margin-bottom: -5px;
+
+  font-weight: 600;
+
+}
+
+ 
+
+/* Fondo oscuro semitransparente */
+
+.popup-overlay {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  animation: fadeIn 0.3s ease-in-out;
+
+  z-index: 999;
+
+}
+
+ 
+
+/* Caja del popup */
+
+.popup-box {
+
+  background: #ffffff;
+
+  padding: 25px 35px;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  animation: scaleIn 0.25s ease-out;
+
+}
+
+ 
+
+.popup-box h2 {
+
+  color: #2a9d8f;
+
+  margin-bottom: 10px;
+
+}
+
+ 
+
+/* 📱 RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .register-container {
+
+    background-size: 300px;
+
+    padding: 20px;
+
+  }
+
+ 
+
+  .register-box {
+
+    padding: 30px 20px;
+
+    max-width: 95%;
+
+    gap: 25px;
+
+  }
+
+ 
+
+  .register-box h1 {
+
+    font-size: 1.5rem;
+
+  }
+
+ 
+
+  .label-text {
+
+    font-size: 18px;
+
+  }
+
+ 
+
+  .register-box input {
+
+    font-size: 14px;
+
+  }
+
+ 
+
+  .register-btn,
+
+  .back-btn {
+
+    width: 100%;
+
+    max-width: none;
+
+    font-size: 18px;
+
+  }
+
+}
+
+ 
+
+@media (max-width: 480px) {
+
+  .register-container {
+
+    background-size: 250px;
+
+  }
+
+ 
+
+  .register-box {
+
+    padding: 25px 15px;
+
+    gap: 20px;
+
+  }
+
+ 
+
+  .register-box h1 {
+
+    font-size: 1.3rem;
+
+  }
+
+ 
+
+  .label-text {
+
+    font-size: 16px;
+
+  }
+
+ 
+
+  .register-btn,
+
+  .back-btn {
+
+    padding: 10px;
+
+    font-size: 16px;
+
+  }
+
+}
+
+ 
+
+.popup-box p {
+
+  color: #555;
+
+  font-size: 0.95rem;
+
+}
+
+ 
+
+/* Animaciones popup*/
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+
+  }
+
+  to {
+
+    opacity: 1;
+
+  }
+
+}
+
+ 
+
+@keyframes scaleIn {
+
+  from {
+
+    transform: scale(0.8);
+
+    opacity: 0;
+
+  }
+
+  to {
+
+    transform: scale(1);
+
+    opacity: 1;
+
+  }
+
 }

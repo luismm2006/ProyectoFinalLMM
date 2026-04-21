@@ -48,7 +48,12 @@ export const useOfferCrud = () => {
                     });
                 }
             } catch (err) {
-                setError(err instanceof Error ? err.message : "Error desconocido");
+                if (err instanceof TypeError && err.message === "Failed to fetch") {
+                    setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+                    return null;
+                }
+                setError(err instanceof Error ? err.message : "No se pueden cargar los datos en este momento");
+                return null;
             }
         };
 

@@ -45,11 +45,12 @@ export const useFoodCRUD = () => {
                     const resIng : IngredientCustomResponse []= await getIngredientsFoodByFoodId(id!, token);
                     setSelectedIngredients(resIng.map(i => i.id));
                 } catch (error) {
-                    if (error instanceof Error) {
-                    setError(error.message);
-                    } else {
-                    setError("Error desconocido");
+                    if (error instanceof TypeError && error.message === "Failed to fetch") {
+                        setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+                        return null;
                     }
+                    setError(error instanceof Error ? error.message : "No se puede cargar el producto en este momento");
+                    return null;
                 }
             }
             fetchGetFood();
@@ -62,11 +63,12 @@ export const useFoodCRUD = () => {
                 const resIngredients = await getAllIngredients(token!);
                 setIngredients(resIngredients);
             } catch (error) {
-                if (error instanceof Error) {
-                setError(error.message);
-                } else {
-                setError("Error desconocido");
+                if (error instanceof TypeError && error.message === "Failed to fetch") {
+                    setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+                    return null;
                 }
+                setError(error instanceof Error ? error.message : "No se puede cargar los datos en este momento");
+                return null;
             }
         }
         fetchAddFood();

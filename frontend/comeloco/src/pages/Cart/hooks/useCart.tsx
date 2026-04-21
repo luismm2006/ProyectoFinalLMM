@@ -31,11 +31,22 @@ export const useCart = () => {
   };
 
   const handlePay = async () => {
-    const res = await postPurchaseInvoice(cart, token!);
-    setMessage(res.message);
-    setCart([]);
-    setShowPopup(true);
-    localStorage.removeItem("cart");
+    try {
+      const res = await postPurchaseInvoice(cart, token!);
+      setMessage(res.message);
+      setCart([]);
+      setShowPopup(true);
+      localStorage.removeItem("cart");
+    } catch (error) {
+      if (error instanceof TypeError && error.message === "Failed to fetch") {
+        setMessage("No se pudo conectar con el servidor. Inténtalo más tarde.");
+        setShowPopup(true);
+        return null;
+      }
+      setMessage(error instanceof Error ? error.message : "No se puede procesar el pago en este momento");
+      setShowPopup(true);
+      return null;
+    }
   };
 
   return {
