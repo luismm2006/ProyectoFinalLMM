@@ -24,7 +24,7 @@ export default function Customize() {
 
     newPrice,
 
-    history,
+    navigate,
 
     ingredients,
 
@@ -113,7 +113,7 @@ export default function Customize() {
 
         onAdd={handleAddToCart}
 
-        onBack={() => history.goBack()}
+        onBack={() => navigate('/menu')}
 
       />
 

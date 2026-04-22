@@ -6,8 +6,9 @@ import { getAllIngredients } from "../../../services/ingredientsService";
 import type { IngredientCustomResponse, IngredientsResponse } from "../../../types/ingredient";
 import { useParams } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
-import { getFoodById } from "../../../services/foodService";
+import { getFoodById, postAddFood } from "../../../services/foodService";
 import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
+import { PopUp } from "../../../components/PopUp/PopUp";
 
 export const useFoodCRUD = () => {
     const { action, id } = useParams();
@@ -16,33 +17,40 @@ export const useFoodCRUD = () => {
     const [categories, setCategories] = useState<CategoryResponse[]>([]);
     const [ingredients, setIngredients] = useState<IngredientsResponse[]>([]);
     const [error, setError] = useState("");
-    const [formFood, setFormFood] = useState({
+    const [formFood, setFormFood] = useState<Omit<Food, 'id'>>({
         name: "",
         price: 0,
         stock: 0,
         description: "",
-        image: ""
+        image: "",
+        categoryName : ""
     });
-    const [categorySelect, setCategorySelect] = useState(""); 
     const [selectedIngredients, setSelectedIngredients] = useState<number[]>([]);
+    const [showPopup, setShowPopup] = useState(false);
+    const [optionShowPopup, setOptionShowPopup] = useState({
+        text: '',
+        message: '',
+        route: '',
+        visible: false,
+    });
     useEffect(()=>{
         if (loading) return;
         if(!token) return;
         if(mode === "edit" || mode === "delete" || mode === "details"){
             const fetchGetFood = async () => {
                 try {
-                    const res : Food = await getFoodById(id!);
+                    const res : Food = await getFoodById(Number(id));
                     setFormFood(
                         {
                             name: res.name,
                             price: res.price,
                             stock: res.stock,
                             description: res.description,
-                            image: res.image
+                            image: res.image,
+                            categoryName : res.categoryName
                         }
                     )
-                    setCategorySelect(res.categoryName);
-                    const resIng : IngredientCustomResponse []= await getIngredientsFoodByFoodId(id!, token);
+                    const resIng : IngredientCustomResponse []= await getIngredientsFoodByFoodId(Number(id), token);
                     setSelectedIngredients(resIng.map(i => i.id));
                 } catch (error) {
                     if (error instanceof TypeError && error.message === "Failed to fetch") {
@@ -80,8 +88,12 @@ export const useFoodCRUD = () => {
     // -----------------------------
     // MANEJAR CAMBIOS DEL PRODUCTO
     // -----------------------------
-    const handleChange = (e : React.ChangeEvent<HTMLInputElement>) => {
-        setFormFood({ ...formFood, [e.target.name]: e.target.value });
+    const handleChange = (e : React.ChangeEvent<HTMLInputElement> | string) => {
+        if (typeof e === "string") {
+            setFormFood({ ...formFood, categoryName: e });
+        } else {
+            setFormFood({ ...formFood, [e.target.name]: e.target.value });
+        }
     };
 
     const handleIngredientToggle = (id: number) => {
@@ -93,7 +105,7 @@ export const useFoodCRUD = () => {
     };
 
     const validate = () => {
-        if (!categorySelect) {
+        if (!formFood.categoryName) {
             setValidationError("Debes seleccionar una categoría.");
             return false;
         }
@@ -119,14 +131,14 @@ export const useFoodCRUD = () => {
         }
 
         // VALIDACIÓN DE INGREDIENTES (solo si no es bebida o patatas)
-        if (categorySelect !== "Bebida" && categorySelect !== "Patatas") {
+        if (formFood.categoryName !== "Bebida" && formFood.categoryName !== "Patatas") {
             if (selectedIngredients.length === 0) {
                 setValidationError("Debes seleccionar al menos un ingrediente.");
                 return false;
             }
         }
 
-        
+        return true;
     }
     // -----------------------------
     // CREAR PRODUCTO
@@ -141,20 +153,40 @@ export const useFoodCRUD = () => {
         if (mode === "delete") → DELETE
         if (mode === "details") → no hace nada
         */
+       if(mode === "details") return;
+       // Aquí iría la lógica para enviar los datos al backend según el modo (add, edit, delete)
+       if(mode === "add"){
+        // Lógica para crear un nuevo producto (POST)
+        postAddFood(formFood, selectedIngredients, token!);
+        setOptionShowPopup({
+            text: 'Producto creado',
+            message: 'El producto ha sido creado correctamente.',
+            route: 'menu',
+            visible: true,
+        });
+        setShowPopup(true);
+        
+       }else if(mode === "edit"){
+        // Lógica para editar un producto existente (PUT)
+        putEditFood(Number(id), formFood, selectedIngredients, token!);
+       }else if(mode === "delete"){
+        // Lógica para eliminar un producto (DELETE)
+        deleteFood(Number(id), token!);
+       }
     };
 
     return {
         categories,
         ingredients,
         formFood,
-        categorySelect,
         selectedIngredients,
         error,
         mode,
         validationError,
+        showPopup,
+        optionShowPopup,
         handleChange,
         handleIngredientToggle,
-        setCategorySelect,
         handleSubmit
     };
 };

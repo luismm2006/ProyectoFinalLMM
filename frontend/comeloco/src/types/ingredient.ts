@@ -7,3 +7,6 @@ export interface IngredientsResponse{
   id: number;
   name: string;
 }
+export interface IngredientsRequestCRUD{
+  name: string;
+}

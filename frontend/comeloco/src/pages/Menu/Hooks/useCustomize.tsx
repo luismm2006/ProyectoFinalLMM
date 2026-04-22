@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { useAuth } from '../../../context/AuthContext.tsx';
 
@@ -13,7 +13,6 @@ import { getFoodById } from '../../../services/foodService.ts';
 import { getIngredientsFoodByFoodId } from '../../../services/ingredientsFoodService.ts';
 
 import type { CartItem } from '../../../types/cart';
-import { useHistory } from '../../History/Hooks/useHistory.tsx';
 
  
 
@@ -23,7 +22,7 @@ export const useCustomize = () => {
 
   const { token, loading: authLoading } = useAuth();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [error, setError] = useState<string | null>(null);
 
@@ -179,7 +178,7 @@ export const useCustomize = () => {
 
     newPrice,
 
-    history,
+    navigate,
 
     error,
 

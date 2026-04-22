@@ -1,3 +1,4 @@
+import { PopUp } from "../../components/PopUp/PopUp";
 import "./CRUDFood.css";
 import { useFoodCRUD } from "./Hooks/useFoodCRUD";
 export default function CRUDFood() {
@@ -6,17 +7,14 @@ export default function CRUDFood() {
     categories,
     ingredients,
     formFood,
-
-    categorySelect,
     selectedIngredients,
     error,
+    showPopup,
+    optionShowPopup,
     mode,
     validationError,
     handleChange,
-
-    handleIngredientToggle,
-    setCategorySelect,
-  
+    handleIngredientToggle,  
     handleSubmit
   } = useFoodCRUD();
 
@@ -32,7 +30,7 @@ export default function CRUDFood() {
 
       {/* CATEGORÍA */}
       <label>Categoría del producto</label>
-      <select value={categorySelect} onChange={(e) => setCategorySelect(e.target.value)} disabled={mode === "delete" || mode === "details"}>
+      <select value={formFood.categoryName} onChange={(e) => handleChange(e.target.value)} disabled={mode === "delete" || mode === "details"}>
         <option value="">--Selecciona la categoría--</option>
         {categories.map((cat) => (
             <option key={cat.id} value={cat.name}>{cat.name}</option>
@@ -94,12 +92,12 @@ export default function CRUDFood() {
             />
           )}
         </div>
-        {(categorySelect === "Bebida" || categorySelect === "Patatas") && (
+        {(formFood.categoryName === "Bebida" || formFood.categoryName === "Patatas") && (
           <div className="ingredients-box">
             <p>No hay ingredientes disponibles</p>
           </div>
         )}
-        {categorySelect !== "Bebida" && categorySelect !== "Patatas" && categorySelect !== "" && (
+        {formFood.categoryName !== "Bebida" && formFood.categoryName !== "Patatas" && formFood.categoryName !== "" && (
           <>
             <div className="ingredients-box">
               <h3>Ingredientes</h3>
@@ -190,6 +188,14 @@ export default function CRUDFood() {
             {mode === "delete" && <button className="btn-delete" onClick={handleSubmit}>Eliminar</button>}
             <button className="btn-back" onClick={() => window.history.back()}>Volver</button>
         </div>
+        {showPopup && (
+            <PopUp 
+                text={optionShowPopup.text}
+                route={optionShowPopup.route}
+                visible={optionShowPopup.visible}
+                message={optionShowPopup.message}
+            />
+        )}
     </div>
   );
 }
