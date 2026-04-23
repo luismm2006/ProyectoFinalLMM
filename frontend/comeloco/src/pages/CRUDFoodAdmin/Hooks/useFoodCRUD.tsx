@@ -6,7 +6,7 @@ import { getAllIngredients } from "../../../services/ingredientsService";
 import type { IngredientCustomResponse, IngredientsResponse } from "../../../types/ingredient";
 import { useParams } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
-import { getFoodById, postAddFood } from "../../../services/foodService";
+import { deleteFood, getFoodById, postAddFood, putEditFood } from "../../../services/foodService";
 import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
 import { PopUp } from "../../../components/PopUp/PopUp";
 
@@ -144,19 +144,12 @@ export const useFoodCRUD = () => {
     // CREAR PRODUCTO
     // -----------------------------
     const [validationError, setValidationError] = useState("");
-    const handleSubmit = () => {
+    const handleSubmit = async() => {
     
         if(!validate()) return;
-        /*
-        if (mode === "add") → POST
-        if (mode === "edit") → PUT
-        if (mode === "delete") → DELETE
-        if (mode === "details") → no hace nada
-        */
+    
        if(mode === "details") return;
-       // Aquí iría la lógica para enviar los datos al backend según el modo (add, edit, delete)
        if(mode === "add"){
-        // Lógica para crear un nuevo producto (POST)
         postAddFood(formFood, selectedIngredients, token!);
         setOptionShowPopup({
             text: 'Producto creado',
@@ -167,12 +160,36 @@ export const useFoodCRUD = () => {
         setShowPopup(true);
         
        }else if(mode === "edit"){
-        // Lógica para editar un producto existente (PUT)
         putEditFood(Number(id), formFood, selectedIngredients, token!);
-       }else if(mode === "delete"){
-        // Lógica para eliminar un producto (DELETE)
-        deleteFood(Number(id), token!);
-       }
+        setOptionShowPopup({
+            text: 'Producto editado',
+            message: 'El producto ha sido editado correctamente.',
+            route: 'menu',
+            visible: true,
+        });
+        setShowPopup(true);
+       } else if (mode === "delete") {
+        try {
+            await deleteFood(Number(id), token!);
+
+            setOptionShowPopup({
+                text: 'Producto eliminado',
+                message: 'El producto ha sido eliminado correctamente.',
+                route: 'menu',
+                visible: true,
+            });
+
+        } catch (error) {
+            setOptionShowPopup({
+                text: 'Error al eliminar',
+                message: error instanceof Error ? error.message : "Error desconocido",
+                route: 'menu',
+                visible: true,
+            });
+        }
+
+        setShowPopup(true);
+        }
     };
 
     return {

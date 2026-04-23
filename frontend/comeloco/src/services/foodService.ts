@@ -51,7 +51,7 @@ export async function putEditFood(id: number, formFood : Omit<Food, 'id'>, selec
             "Content-Type": "application/json",
             "Authorization": `Bearer ${token}`
         }, 
-        body: JSON.stringify({ formFood, selectedIngredients })
+        body: JSON.stringify({ ...formFood, ingredients: selectedIngredients})
     })
     if(!res.ok){
         const errorText = await res.json(); 

@@ -15,22 +15,18 @@ export default function Home() {
             <source src={Video} type="video/mp4" />
         </video>
        </section>
-
-
       <section className="features">
-        <FeatureCard 
-          icon="⏱️"
+        <FeatureCard
+          icon="⚡"
           title="Personalización rápida"
           text="Crea tu hamburguesa perfecta en segundos."
         />
-
-        <FeatureCard 
+        <FeatureCard
           icon="🥬"
           title="Ingredientes frescos"
           text="Solo productos de calidad y recién preparados."
         />
-
-        <FeatureCard 
+        <FeatureCard
           icon="🔥"
           title="Sabor irresistible"
           text="Recetas únicas hechas al momento."

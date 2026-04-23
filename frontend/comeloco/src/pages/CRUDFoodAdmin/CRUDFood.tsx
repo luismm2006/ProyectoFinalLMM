@@ -105,82 +105,35 @@ export default function CRUDFood() {
               {ingredients.length === 0 && <p>No hay ingredientes disponibles</p>}
 
               <div className="ingredients-list">
-                {ingredients.map((ing) => (
-                  <label key={ing.id} className="ingredient-item">
-                    <input
-                      type="checkbox"
-                      checked={selectedIngredients.includes(ing.id)}
-                      onChange={() => handleIngredientToggle(ing.id)}
-                      disabled={mode === "delete" || mode === "details"}
-                    />
-                    {ing.name}
-                  </label>
+                {ingredients.map(ing => (
+                  <div key={ing.id} className="uiverse-wrapper">
+                    <label className="cb-container">
+                      <input
+                        type="checkbox"
+                        checked={selectedIngredients.includes(ing.id)}
+                        onChange={() => handleIngredientToggle(ing.id)}
+                        disabled={mode === "delete" || mode === "details"}
+                      />
+                      <div className="checkmark">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </div>
+                      <span className="ingredient-name">{ing.name}</span>
+                    </label>
+                  </div>
                 ))}
               </div>
             </div>
           </>
         )}
-
-      {/*
-        OFERTA 
-      <h3>En oferta</h3>
-
-      <label>
-        <input
-          type="radio"
-          name="offer"
-          checked={isOffer === true}
-          onChange={() => setIsOffer(true)}
-        />
-        Sí
-      </label>
-
-      <label>
-        <input
-          type="radio"
-          name="offer"
-          checked={isOffer === false}
-          onChange={() => setIsOffer(false)}
-        />
-        No
-      </label>
-
-      INPUTS DE OFERTA 
-      {isOffer && (
-        <div className="offer-inputs">
-          <label>Nombre de la oferta</label>
-          <input
-            type="text"
-            name="offerName"
-            value={offerForm.offerName}
-            onChange={handleOfferChange}
-          />
-
-          <label>Fecha inicio</label>
-          <input
-            type="date"
-            name="startDate"
-            value={offerForm.startDate}
-            onChange={handleOfferChange}
-          />
-
-          <label>Fecha fin</label>
-          <input
-            type="date"
-            name="endDate"
-            value={offerForm.endDate}
-            onChange={handleOfferChange}
-          />
-
-          <label>Coste de puntos</label>
-          <input
-            type="number"
-            name="pointsCost"
-            value={offerForm.pointsCost}
-            onChange={handleOfferChange}
-          />
-        </div>
-       */}
       
         <div className="personalizar-buttons">
             {mode === "add" && <button className="btn-add" onClick={handleSubmit}>Crear</button>}

@@ -1,210 +1,681 @@
 /* CONTENEDOR GENERAL */
+
 .create-product-container {
+
   max-width: 650px;
+
   margin: 40px auto;
+
   padding: 30px;
+
   background: #ffffff;
+
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  font-family: "Poppins", sans-serif;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  font-family: 'Poppins', sans-serif;
+
 }
+
+ 
 
 /* TÍTULO */
+
 .create-product-container h1 {
+
   text-align: center;
+
   margin-bottom: 25px;
+
   font-size: 28px;
+
   font-weight: 700;
+
   color: #333;
+
 }
+
+ 
 
 /* LABELS */
+
 .create-product-container label {
+
   display: block;
+
   margin-top: 15px;
+
   font-weight: 600;
+
   color: #444;
+
 }
+
+ 
 
 /* SELECT */
+
 .create-product-container select {
+
   width: 100%;
+
   padding: 10px;
+
   margin-top: 5px;
+
   border-radius: 8px;
+
   border: 1px solid #ccc;
+
   font-size: 15px;
+
   transition: 0.2s ease;
+
 }
+
+ 
 
 .create-product-container select:focus {
+
   border-color: #007bff;
+
   outline: none;
+
 }
+
+ 
 
 /* INPUTS */
-.create-product-container input[type="text"],
-.create-product-container input[type="number"],
-.create-product-container input[type="date"] {
+
+.create-product-container input[type='text'],
+
+.create-product-container input[type='number'],
+
+.create-product-container input[type='date'] {
+
   width: 100%;
+
   padding: 10px;
+
   margin-top: 6px;
+
   border-radius: 8px;
+
   border: 1px solid #ccc;
+
   font-size: 15px;
+
   transition: 0.2s ease;
+
 }
+
+ 
 
 .create-product-container input:focus {
+
   border-color: #007bff;
+
   outline: none;
+
 }
+
+ 
 
 /* SECCIÓN DE INPUTS DEL PRODUCTO */
+
 .product-inputs,
+
 .offer-inputs {
+
   margin-top: 15px;
+
   padding: 15px;
+
   background: #f7f7f7;
+
   border-radius: 10px;
+
   border: 1px solid #e0e0e0;
+
 }
+
+ 
 
 /* TÍTULO DE OFERTA */
+
 .create-product-container h3 {
+
   margin-top: 25px;
+
   font-size: 20px;
+
   font-weight: 700;
+
   color: #333;
+
 }
+
+ 
 
 .error-message {
+
   background: #ff4d4d;
+
   color: white;
+
   padding: 10px 15px;
+
   border-radius: 8px;
+
   margin-top: 10px;
+
   font-weight: bold;
+
   text-align: center;
+
 }
 
+ 
 
 /* CHECKBOX */
 
+ 
+
 .ingredients-box {
+
   margin-top: 20px;
+
   padding: 15px;
+
   background: #f7f7f7;
+
   border-radius: 10px;
+
   border: 1px solid #e0e0e0;
+
 }
+
+ 
 
 .ingredients-box h3 {
+
   margin-bottom: 10px;
+
   font-size: 18px;
+
   font-weight: 700;
+
+  text-align: center;
+
 }
+
+ 
 
 .ingredients-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-top: 10px;
+
 }
+
+ 
+
+@media (max-width: 768px) {
+
+  .ingredients-list {
+
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+}
+
+ 
+
+@media (max-width: 480px) {
+
+  .ingredients-list {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+ 
 
 .ingredient-item {
+
   display: flex;
+
   align-items: center;
+
   gap: 6px;
+
   background: white;
+
   padding: 6px 10px;
+
   border-radius: 8px;
+
   border: 1px solid #ccc;
+
   cursor: pointer;
+
 }
 
+ 
 
 /* RADIO BUTTONS */
-.create-product-container input[type="radio"] {
+
+.create-product-container input[type='radio'] {
+
   margin-right: 8px;
+
 }
+
+ 
 
 .personalizar-buttons {
+
   margin-top: 2.5rem;
+
   display: flex;
-  flex-direction: column;  
-  align-items: center;     
-  gap: 1rem;                
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 1rem;
+
 }
 
+ 
 
 .btn-add {
-  background: #00BFFF;
+
+  background: #00bfff;
+
   padding: 0.8rem 2rem;
+
   border-radius: 12px;
+
   border: 3px solid black;
+
   font-weight: bold;
+
   font-size: 1.2rem;
+
   cursor: pointer;
+
   transition: 0.2s;
+
 }
-.btn-edit{
-  background: #FFD700;
+
+.btn-edit {
+
+  background: #ffd700;
+
   padding: 0.8rem 2rem;
+
   border-radius: 12px;
+
   border: 3px solid black;
+
   font-weight: bold;
+
   font-size: 1.2rem;
+
   cursor: pointer;
+
   transition: 0.2s;
+
 }
-.btn-delete{
-  background: #FF4500;
+
+.btn-delete {
+
+  background: #ff4500;
+
   padding: 0.8rem 2rem;
+
   border-radius: 12px;
+
   border: 3px solid black;
+
   font-weight: bold;
+
   font-size: 1.2rem;
+
   cursor: pointer;
+
   transition: 0.2s;
+
 }
+
 .btn-add:hover {
+
   background: #0099cc;
+
 }
+
+ 
 
 .btn-delete:hover {
+
   background: #d93636;
+
 }
+
 .btn-edit:hover {
+
   background: #e6c200;
+
 }
+
 .btn-back {
-  background: #FF4500;
+
+  background: #ff4500;
+
   padding: 0.8rem 2rem;
+
   border-radius: 12px;
+
   border: 3px solid black;
+
   font-weight: bold;
+
   font-size: 1.1rem;
+
   cursor: pointer;
+
   transition: 0.2s;
+
 }
+
+ 
 
 .btn-back:hover {
+
   background: #cc3600;
+
 }
+
 .preview-image {
+
   width: 150px;
+
   height: auto;
+
   margin-top: 10px;
+
   border-radius: 8px;
+
 }
+
+ 
+
+/* From Uiverse.io by gurman_1229 */
+
+/* uiverse.io styling */
+
+.uiverse-wrapper {
+
+  --size: 24px;
+
+  --color-default: #d1d1d1;
+
+  --color-active: #000000;
+
+  --transition: 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+}
+
+ 
+
+.cb-container {
+
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  flex-wrap: nowrap;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  gap: 10px;
+
+  position: relative;
+
+  cursor: pointer;
+
+  user-select: none;
+
+}
+
+ 
+
+.ingredient-name {
+
+  user-select: none;
+
+  font-weight: 500;
+
+  color: #333;
+
+  font-size: 14px;
+
+  white-space: nowrap;
+
+  line-height: 24px;
+
+  order: 2;
+
+}
+
+ 
+
+/* Hide the native checkbox */
+
+.cb-container input {
+
+  position: absolute;
+
+  opacity: 0;
+
+  cursor: pointer;
+
+  height: 0;
+
+  width: 0;
+
+}
+
+ 
+
+/* The custom box */
+
+.checkmark {
+
+  position: relative;
+
+  top: 0;
+
+  left: 0;
+
+  height: var(--size);
+
+  width: var(--size);
+
+  flex-shrink: 0;
+
+  order: 1;
+
+  background-color: white;
+
+  border: 3px solid var(--color-default);
+
+  border-radius: 12px;
+
+  transition: var(--transition);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  box-shadow: 4px 4px 0px var(--color-default);
+
+}
+
+ 
+
+/* Inside SVG styling */
+
+.checkmark svg {
+
+  width: 12px;
+
+  height: 12px;
+
+  color: white;
+
+  transform: scale(0) rotate(-45deg);
+
+  transition: var(--transition);
+
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+
+}
+
+ 
+
+/* On Hover: Slight lift */
+
+.cb-container:hover .checkmark {
+
+  transform: translate(-2px, -2px);
+
+  box-shadow: 6px 6px 0px var(--color-default);
+
+}
+
+ 
+
+/* CHECKED STATE */
+
+.cb-container input:checked ~ .checkmark {
+
+  background-color: var(--color-active);
+
+  border-color: var(--color-active);
+
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+
+  transform: scale(1.1) rotate(5deg);
+
+}
+
+ 
+
+/* When checked, make the SVG pop out */
+
+.cb-container input:checked ~ .checkmark svg {
+
+  transform: scale(1) rotate(0deg);
+
+}
+
+ 
+
+/* Active "Pressed" state */
+
+.cb-container:active .checkmark {
+
+  transform: translate(2px, 2px);
+
+  box-shadow: 2px 2px 0px var(--color-default);
+
+}
+
+ 
+
+/* DISABLED STATE */
+
+.cb-container input:disabled ~ .checkmark {
+
+  background-color: #f0f0f0;
+
+  border-color: #999999;
+
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+  box-shadow: 2px 2px 0px #999999;
+
+}
+
+ 
+
+.cb-container input:disabled ~ .checkmark svg {
+
+  color: #999999;
+
+}
+
+ 
+
+.cb-container input:disabled {
+
+  cursor: not-allowed;
+
+}
+
+ 
+
+.cb-container:has(input:disabled) {
+
+  cursor: not-allowed;
+
+  opacity: 0.7;
+
+}
+
+ 
 
 /* RESPONSIVE */
+
 @media (max-width: 600px) {
+
   .create-product-container {
+
     padding: 20px;
+
   }
 
+ 
+
   .create-product-container h1 {
+
     font-size: 24px;
+
   }
+
 }
+
+ 
