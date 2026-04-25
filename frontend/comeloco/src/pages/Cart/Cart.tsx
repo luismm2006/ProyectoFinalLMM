@@ -1,19 +1,14 @@
 import { PopUp } from "../../components/PopUp/PopUp";
 import "./Cart.css";
-import { useCart } from "./hooks/useCart";
+import { useCart } from "./Hooks/useCart";
 export default function CartPage() {
-  const { cart, totalPrice, totalPoints, handleDelete, handlePay, showPopup, message} = useCart();
-  const optionsPopup = {
-    text: "¡Compra realizada!",
-    route: "/menu",
-    visible: true,
-    message
-  }
+  const { cart, totalPrice, totalPoints, popupOptions, handleDelete, handlePay, showPopup } = useCart();
+  
   
   return (
     <div className="cart-container">
       {showPopup
-        ? <PopUp text={optionsPopup.text} route={optionsPopup.route} visible={optionsPopup.visible} message={optionsPopup.message} />
+        ? <PopUp text={popupOptions.text} route={popupOptions.route} visible={popupOptions.visible} message={popupOptions.message} />
         : null
       }
       <h1>Carrito</h1>

@@ -13,6 +13,7 @@ import CustomizeButtons from '../../../components/Customize/CustomizeButtons.tsx
 import { useCustomize } from '../Hooks/useCustomize.tsx';
 
 import { PopUp } from '../../../components/PopUp/PopUp.tsx';
+import Loading from '../../../components/Loading/Loading.tsx';
 
  
 
@@ -44,97 +45,47 @@ export default function Customize() {
 
  
 
-  if (loading || error) {
-    return (
-      <div className="profile-container">
-        <div className="loader-container">
-          <div className="dots">
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-          </div>
-          <div className="dots2">
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-          </div>
-          <div className="circle"></div>
-        </div>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-    );
+  if (loading) {
+    return <Loading />;
   }
-
- 
-
-  if (!product) {
-
-    return (
-
-      <div className="personalizar-container">
-
-        <p className="error">{error || 'Producto no encontrado'}</p>
-
-      </div>
-
-    );
-
-  }
+  if (error) return <p className="empty-history">{error}</p>;
 
   return (
-
     <div className="personalizar-container">
 
-      {/* Encabezado del producto */}
 
-      <ProductHeader product={product} newPrice={newPrice!} />
-
-      <h3>Ingredientes</h3>
-
-      {/* Lista de ingredientes */}
-
-      <IngredientList
-
-        ingredients={ingredients}
-
-        onQuantityChange={updateQuantity}
-
-      />
-
-      {error && <p className="error">{error}</p>}
-
-      {/* Botones */}
-
-      <CustomizeButtons
-
-        onAdd={handleAddToCart}
-
-        onBack={() => navigate('/menu')}
-
-      />
-
-      {showPopup && (
-
-        <PopUp
-
-          text={optionsPopup.text}
-
-          route={optionsPopup.route}
-
-          visible={optionsPopup.visible}
-
-          message={optionsPopup.message}
-
-        />
-
+      {!product && !error && (
+        <p className="error">Producto no encontrado</p>
       )}
 
-    </div>
+      {product && (
+        <>
+          <ProductHeader product={product} newPrice={newPrice!} />
 
+          <h3>Ingredientes</h3>
+
+          <IngredientList
+            ingredients={ingredients}
+            onQuantityChange={updateQuantity}
+          />
+
+          <CustomizeButtons
+            onAdd={handleAddToCart}
+            onBack={() => navigate('/menu')}
+          />
+        </>
+      )}
+
+      {showPopup && (
+        <PopUp
+          text={optionsPopup.text}
+          route={optionsPopup.route}
+          visible={optionsPopup.visible}
+          message={optionsPopup.message}
+        />
+      )}
+    </div>
   );
+
 
 }

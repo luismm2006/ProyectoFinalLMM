@@ -5,6 +5,7 @@ import type { CartItemOffer, OfferResponse } from '../../../types/offer';
 import { getAllOffer } from '../../../services/offerService.ts';
 
 import { getOfferByCategory } from '../../../services/categoryService.ts';
+import { set } from 'react-hook-form';
 
  
 
@@ -111,18 +112,12 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
 
       } catch (error) {
         setOffer([]);
-
         if (error instanceof TypeError && error.message === "Failed to fetch") {
           setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
-          return;
+        } else {
+          setError(error instanceof Error ? error.message : "No se puede cargar las ofertas en este momento");
         }
 
-        if (error instanceof Error) {
-          setError(error.message);
-          return;
-        }
-
-        setError("No se pueden cargar las ofertas en este momento.");
       }
     });
   };

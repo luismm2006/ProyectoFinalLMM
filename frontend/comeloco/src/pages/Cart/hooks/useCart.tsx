@@ -5,9 +5,14 @@ import type { CartItem } from "../../../types/cart";
 import { postPurchaseInvoice } from "../../../services/cartService";
 export const useCart = () => {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const { token } = useAuth();
-  const [message, setMessage] = useState<string>("");
+  const { token, setPoints } = useAuth();
   const [showPopup, setShowPopup] = useState(false);
+  const [popupOptions, setPopupOptions] = useState({
+    text: "",
+    message: "",
+    route: "/menu",
+    visible: false
+  });
   const navigate = useNavigate();
   useEffect(() => {
     const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -33,19 +38,35 @@ export const useCart = () => {
   const handlePay = async () => {
     try {
       const res = await postPurchaseInvoice(cart, token!);
-      setMessage(res.message);
+      setPopupOptions({
+        text: "¡Compra realizada!",
+        message: res.message,
+        route: "/menu",
+        visible: true
+      });
+      const updatedPoints = res.newPoints;
+      setPoints(updatedPoints.toString());
+      localStorage.setItem("points", updatedPoints.toString());
       setCart([]);
       setShowPopup(true);
       localStorage.removeItem("cart");
     } catch (error) {
+      let msg = "No se puede procesar el pago en este momento";
+
       if (error instanceof TypeError && error.message === "Failed to fetch") {
-        setMessage("No se pudo conectar con el servidor. Inténtalo más tarde.");
-        setShowPopup(true);
-        return null;
+        msg = "No se pudo conectar con el servidor. Inténtalo más tarde.";
+      } else if (error instanceof Error) {
+        msg = error.message;
       }
-      setMessage(error instanceof Error ? error.message : "No se puede procesar el pago en este momento");
+
+      setPopupOptions({
+        text: "Error en la compra",
+        message: msg,
+        route: "/menu",
+        visible: true
+      });
+
       setShowPopup(true);
-      return null;
     }
   };
 
@@ -55,7 +76,7 @@ export const useCart = () => {
     totalPoints,
     handleDelete,
     handlePay,
-    message,
+    popupOptions,
     showPopup,
     navigate
   };

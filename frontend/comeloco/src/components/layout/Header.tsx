@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
 import logo from "../../assets/LogoComeLoco.png";
@@ -17,23 +17,43 @@ export default function Header() {
         </div>
 
         <nav>
-          <Link to="/">Inicio</Link>
-          <Link to="/menu">Carta</Link>
-          <Link to="/offer">Ofertas</Link>
+          <NavLink to="/" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            Inicio
+          </NavLink>
+
+          <NavLink to="/menu" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            Carta
+          </NavLink>
+
+          <NavLink to="/offer" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            Ofertas
+          </NavLink>
 
           {token ? (
             role === "admin" ? (
               <>
-                <Link to="/profile">Perfil</Link>
+                <NavLink to="/profile" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                  Perfil
+                </NavLink>
+
                 <button className="btn-logout" onClick={() => setShowPopup(true)}>
                   Cerrar Sesión
                 </button>
               </>
             ) : (
               <>
-                <Link to="/cart">Carrito</Link>
-                <Link to="/history">Historial</Link>
-                <Link to="/profile">Perfil</Link>
+                <NavLink to="/cart" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                  Carrito
+                </NavLink>
+
+                <NavLink to="/history" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                  Historial
+                </NavLink>
+
+                <NavLink to="/profile" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                  Perfil
+                </NavLink>
+
                 <button className="btn-logout" onClick={() => setShowPopup(true)}>
                   Cerrar Sesión
                 </button>
@@ -41,8 +61,13 @@ export default function Header() {
             )
           ) : (
             <>
-              <Link className="btn-login" to="/login">Iniciar Sesión</Link>
-              <Link className="btn-register" to="/register">Crear Cuenta</Link>
+              <NavLink to="/login" className={({ isActive }) => isActive ? "nav-link active" : "nav-link btn-login"}>
+                Iniciar Sesión
+              </NavLink>
+
+              <NavLink to="/register" className={({ isActive }) => isActive ? "nav-link active" : "nav-link btn-register"}>
+                Crear Cuenta
+              </NavLink>
             </>
           )}
         </nav>

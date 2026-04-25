@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 
 import './History.css';
 import { useHistory } from './Hooks/useHistory';
+import Loading from '../../components/Loading/Loading';
 
  
 
@@ -14,29 +15,8 @@ export default function History() {
 
  
 
-  if (loadingCustom || error) {
-    return (
-      <div className="profile-container">
-        <div className="loader-container">
-          <div className="dots">
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-          </div>
-          <div className="dots2">
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-          </div>
-          <div className="circle"></div>
-        </div>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-    );
+  if (loadingCustom) {
+    return <Loading />;
   }
 
  
@@ -57,81 +37,93 @@ export default function History() {
 
     <div className="history-container">
 
-      {visibleHistory.map(hR => (
+      {visibleHistory.length === 0 ? (
 
-        <div key={hR.id} className="history-card">
+        <p className="empty-history">No tienes pedidos registrados.</p>
 
-          <div className="history-left">
+      ) : (
 
-            <h2 className="history-date">
+        <>
 
-              Pedido del: {new Date(hR.date).toLocaleDateString()}
+          {visibleHistory.map(hR => (
 
-            </h2>
+            <div key={hR.id} className="history-card">
 
- 
+              <div className="history-left">
 
-            <h3>Productos:</h3>
+                <h2 className="history-date">
 
-            <ul className="history-products">
+                  Pedido del: {new Date(hR.date).toLocaleDateString()}
 
-              {hR.orderProductDTO.map((oR, index) => (
-
-                <li key={index}>
-
-                  {oR.name}
-
-                  <span className={`tag tag-${oR.type.toLowerCase()}`}>
-
-                    {oR.type}
-
-                  </span>
-
-                </li>
-
-              ))}
-
-            </ul>
-
-          </div>
+                </h2>
 
  
 
-          <div className="history-right">
+                <h3>Productos:</h3>
 
-            <p>
+                <ul className="history-products">
 
-              <strong>Pago precio total:</strong> {hR.totalPrice} €
+                  {hR.orderProductDTO.map((oR, index) => (
 
-            </p>
+                    <li key={index}>
 
-            <p>
+                      {oR.name}
 
-              <strong>Pago puntos total:</strong> {hR.pointsUsed}
+                      <span className={`tag tag-${oR.type.toLowerCase()}`}>
 
-            </p>
+                        {oR.type}
 
-            <p>
+                      </span>
 
-              <strong>Puntos obtenidos:</strong> {hR.totalPoints}
+                    </li>
 
-            </p>
+                  ))}
 
-          </div>
+                </ul>
 
-        </div>
-
-      ))}
+              </div>
 
  
 
-      {historyResponse.length > 3 && (
+              <div className="history-right">
 
-        <button className="history-button" onClick={() => setShowAll(!showAll)}>
+                <p>
 
-          {showAll ? 'Ver menos' : 'Ver todos'}
+                  <strong>Pago precio total:</strong> {hR.totalPrice} €
 
-        </button>
+                </p>
+
+                <p>
+
+                  <strong>Pago puntos total:</strong> {hR.pointsUsed}
+
+                </p>
+
+                <p>
+
+                  <strong>Puntos obtenidos:</strong> {hR.totalPoints}
+
+                </p>
+
+              </div>
+
+            </div>
+
+          ))}
+
+ 
+
+          {historyResponse.length > 3 && (
+
+            <button className="history-button" onClick={() => setShowAll(!showAll)}>
+
+              {showAll ? 'Ver menos' : 'Ver todos'}
+
+            </button>
+
+          )}
+
+        </>
 
       )}
 

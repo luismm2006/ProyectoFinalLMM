@@ -8,6 +8,7 @@ import type { CategoryResponse } from '../../types/category';
 import { useMenu } from './Hooks/useMenu.tsx';
 import { PopUp } from '../../components/PopUp/PopUp.tsx';
 import { useNavigate } from 'react-router-dom';
+import Loading from '../../components/Loading/Loading.tsx';
 
  
 
@@ -46,37 +47,11 @@ export default function Menu() {
     fetchProducts();
   }, []);
 
-  if (loading || error) {
-    return (
-      <div className="profile-container">
-        <div className="loader-container">
-          <div className="dots">
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-          </div>
-          <div className="dots2">
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-          </div>
-          <div className="circle"></div>
-        </div>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-    );
+  if (loading) {
+    return <Loading />;
   }
-  if (error) {
-    return (
-      <div className="carta-content">
-        <p className="no-products">{error}</p>
-      </div>
-    );
-  }
+  if (error) return <p className="empty-history">{error}</p>;
+  
   if (products.length === 0) {
     return (
       <div className="carta-content">

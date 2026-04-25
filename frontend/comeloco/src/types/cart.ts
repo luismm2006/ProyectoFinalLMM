@@ -16,5 +16,6 @@ export interface CartItem {
 
 export interface PurchaseInvoiceResponse {
   message: string;
+  newPoints: number;
 }
 

@@ -16,7 +16,7 @@ export default function IngredientList({ ingredients, onQuantityChange}: Props) 
           onQuantityChange={onQuantityChange}
         />
       )) : (
-        <p>No hay ingredientes para personalizar disponibles.</p>
+        <p className="no-ingredients">No hay ingredientes para personalizar disponibles.</p>
       )}
     </div>
   );

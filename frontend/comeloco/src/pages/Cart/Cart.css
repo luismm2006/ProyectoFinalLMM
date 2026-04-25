@@ -21,15 +21,21 @@
 /* CARRITO VACÍO */
 .empty-cart {
   text-align: center;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #555;
   background: #f5f5f5;
-  padding: 25px;
+  padding: 20px 30px;
   border-radius: 12px;
-  margin-top: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   border: 2px dashed #ccc;
+  max-width: 450px;
+  width: fit-content;
 }
 /* ITEM */
 .cart-item {
@@ -223,6 +229,12 @@
   .cart-quantity button {
     padding: 5px 10px;
   }
+
+  .empty-cart {
+    max-width: 350px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
 }
 
 /* MÓVIL */
@@ -254,5 +266,12 @@
   .pay-btn {
     font-size: 1.1rem;
     padding: 12px;
+  }
+
+  .empty-cart {
+    max-width: 280px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    margin: 10px;
   }
 }

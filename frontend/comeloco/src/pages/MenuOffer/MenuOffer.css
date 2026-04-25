@@ -130,6 +130,76 @@
 
  
 
+/* ---------------------- */
+
+/*       PUNTOS          */
+
+/* ---------------------- */
+
+ 
+
+.points-container {
+
+  display: flex;
+
+  justify-content: center;
+
+  margin: 1rem 0 1.5rem 0;
+
+}
+
+ 
+
+.points-badge {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+  background: #d8bfd8;
+
+  color: black;
+
+  padding: 0.5rem 1rem;
+
+  border-radius: 8px;
+
+  font-size: 0.9rem;
+
+  font-weight: bold;
+
+}
+
+ 
+
+.points-label {
+
+  font-size: 0.9rem;
+
+}
+
+ 
+
+.points-value {
+
+  background: transparent;
+
+  padding: 0;
+
+  border-radius: 0;
+
+  font-size: 0.9rem;
+
+  min-width: auto;
+
+  text-align: center;
+
+}
+
+ 
+
 /*Mensaje de error*/
 
 .error {

@@ -1,4 +1,6 @@
+import Loading from "../../components/Loading/Loading";
 import { PopUp } from "../../components/PopUp/PopUp";
+import { useAuth } from "../../context/AuthContext";
 import type { ProfileResponse } from "../../types/profile";
 import { useProfile } from "./Hooks/useProfile";
 import "./Profile.css";
@@ -8,7 +10,6 @@ export default function Profile() {
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [form, setForm] = useState({ name: "", email: "" });
-  
   const { handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup, loadingProfile } = useProfile({
     setProfile,
     setError
@@ -30,31 +31,12 @@ export default function Profile() {
     setFormError(errorMsg);
   };
 
-  // Si hay error o está loading, mostrar loader y mensaje
-  if (loadingProfile || error) {
-    return (
-      <div className="profile-container">
-        <div className="loader-container">
-          <div className="dots">
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-          </div>
-          <div className="dots2">
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-          </div>
-          <div className="circle"></div>
-        </div>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-    );
-  }
+  // Si está loading, mostrar loader y mensaje
+   if (loadingProfile) {
+      return <Loading />;
+    }
+    if (error) return <p className="empty-history">{error}</p>;
+  
   return (
     <div className="profile-container">
       <h1 className="profile-title">Mi perfil</h1>
@@ -63,7 +45,7 @@ export default function Profile() {
         <div className="profile-header">
           <span>Nombre</span>
           <span>Correo electrónico</span>
-          <span>Puntos</span>
+          <span>ComePuntos</span>
         </div>
 
         <div className="profile-data">
@@ -75,6 +57,7 @@ export default function Profile() {
 
       <h2 className="edit-title">Editar Perfil</h2>
 
+      {error && <p className="error-message">{error}</p>}
       <div className="edit-box">
         <label>Usuario:</label>
         <input

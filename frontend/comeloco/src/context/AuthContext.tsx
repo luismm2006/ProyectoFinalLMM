@@ -9,6 +9,8 @@ interface AuthContextType {
   logout: () => void;
   loading: boolean;
   role: string | null;
+  points: string | null;
+  setPoints: (points: string) => void;
 }
 
 
@@ -31,6 +33,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [token, setTokenState] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [points, setPoints] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -48,6 +51,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, []);
 
+  useEffect(() => {
+    const savedPoints = localStorage.getItem("points");
+    if (savedPoints) {
+      setPoints(savedPoints);
+    }
+  }, []);
 
 
   const setToken = (newToken: string) => {
@@ -57,6 +66,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const decoded = jwtDecode<JwtPayload>(newToken);
       setRole(decoded.role);
       localStorage.setItem("role", decoded.role);
+      setPoints(decoded.points.toString());
+      localStorage.setItem("points", decoded.points.toString());
+      
     } catch (err) {
       console.error("Error decodificando token:", err);
     }
@@ -66,14 +78,15 @@ const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
     localStorage.removeItem("cart");
+    localStorage.removeItem("points");
     setTokenState(null);
     setRole(null);
-    
+    setPoints(null);
     navigate("/home");
   };
 
   return (
-    <AuthContext.Provider value={{ token, role, setToken, logout, loading }}>
+    <AuthContext.Provider value={{ token, setPoints, role, setToken, points, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

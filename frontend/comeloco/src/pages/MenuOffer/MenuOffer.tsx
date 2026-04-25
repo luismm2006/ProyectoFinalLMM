@@ -17,6 +17,7 @@ import type { OfferResponse } from '../../types/offer';
 
 import { useMenuOffer } from './Hooks/useMenuOffer.tsx';
 import { useNavigate } from 'react-router-dom';
+import Loading from '../../components/Loading/Loading.tsx';
 
  
 
@@ -57,7 +58,7 @@ export default function MenuOffer() {
 
  
 
-  const { token, role } = useAuth();
+  const { token, role, points } = useAuth();
 
  
 
@@ -97,47 +98,11 @@ export default function MenuOffer() {
 
  
 
-  if (loading || error) {
-    return (
-      <div className="profile-container">
-        <div className="loader-container">
-          <div className="dots">
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-            <div className="dot"></div>
-          </div>
-          <div className="dots2">
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-            <div className="dot2"></div>
-          </div>
-          <div className="circle"></div>
-        </div>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-    );
+  if (loading) {
+    return <Loading />;
   }
- 
-
-  // Si hay un error, mostrar SOLO el mensaje de error
-
-  if (error) {
-
-    return (
-
-      <div className="carta-content menu-offer">
-
-        <p className="no-products">{error}</p>
-
-      </div>
-
-    );
-
-  }
+  if (error) return <p className="empty-history">{error}</p>;
+  
 
  
 
@@ -199,7 +164,13 @@ export default function MenuOffer() {
 
       </div>
 
- 
+      {/* PUNTOS */}
+      <div className="points-container">
+        <div className="points-badge">
+          <span className="points-label">ComePuntos</span>
+          <span className="points-value">{points}</span>
+        </div>
+      </div>
 
       {/* BUSCADOR */}
 

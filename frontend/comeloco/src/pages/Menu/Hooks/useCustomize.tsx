@@ -77,21 +77,19 @@ export const useCustomize = () => {
         setIngredients(ing);
 
       } catch (error) {
-        if (error instanceof TypeError && error.message === "Failed to fetch") {
-          setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
-        }
-        setError(error instanceof Error ? error.message : "No se puede cargar el producto en este momento");
-
+          if (error instanceof TypeError && error.message === "Failed to fetch") {
+            setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+          } else {
+            setError(error instanceof Error ? error.message : "No se puede cargar la página de personalización en este momento");
+          }
       } finally {
-
         setLoading(false);
-
       }
-
+      
     };
-
- 
-
+    
+    
+    
     fetchProduct();
 
   }, [id, token, authLoading]);
