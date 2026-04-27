@@ -19,3 +19,10 @@ export interface CartItemOffer {
   image: string;
   type: "OFFER";
 }
+
+export interface OfferRequest {
+  idFood: number;
+  startDate: string;
+  endDate: string;
+  pointsCost: number;
+}

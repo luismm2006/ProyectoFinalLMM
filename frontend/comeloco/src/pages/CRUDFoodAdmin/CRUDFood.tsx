@@ -1,6 +1,7 @@
 import { PopUp } from "../../components/PopUp/PopUp";
 import "./CRUDFood.css";
 import { useFoodCRUD } from "./Hooks/useFoodCRUD";
+import Loading from "../../components/Loading/Loading";
 export default function CRUDFood() {
 
   const {
@@ -13,21 +14,26 @@ export default function CRUDFood() {
     optionShowPopup,
     mode,
     validationError,
+    isLoadingData,
     handleChange,
     handleIngredientToggle,  
     handleSubmit
   } = useFoodCRUD();
 
+  if (isLoadingData) {
+    return <Loading />;
+  }
+  
   return (
     <div className="create-product-container">
       {mode === "add" && <h1>Crear producto</h1>}
       {mode === "edit" && <h1>Editar producto</h1>}
       {mode === "delete" && <h1>Eliminar producto</h1>}
       {mode === "details" && <h1>Detalles del producto</h1>}
+      {error && <p className="error-message">{error}</p>}
       {validationError && (
         <p className="error-message">{validationError}</p>
       )}
-
       {/* CATEGORÍA */}
       <label>Categoría del producto</label>
       <select value={formFood.categoryName} onChange={(e) => handleChange(e.target.value)} disabled={mode === "delete" || mode === "details"}>

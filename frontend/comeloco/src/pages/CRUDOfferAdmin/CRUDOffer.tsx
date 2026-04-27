@@ -1,5 +1,7 @@
+import { PopUp } from "../../components/PopUp/PopUp";
 import "./CRUDOffer.css";
 import { useOfferCrud } from "./Hooks/useOfferCRUD";
+import Loading from "../../components/Loading/Loading";
 
 export default function CRUDOffer() {
   const {
@@ -8,9 +10,16 @@ export default function CRUDOffer() {
     error,
     validationError,
     mode,
+    showPopup,
+    optionShowPopup,
+    isLoadingData,
     handleChange,
     handleSubmit
   } = useOfferCrud();
+
+  if (isLoadingData) {
+    return <Loading />;
+  }
 
   return (
     <div className="create-offer-container">
@@ -20,8 +29,8 @@ export default function CRUDOffer() {
       {mode === "delete" && <h1>Eliminar Oferta</h1>}
       {mode === "details" && <h1>Detalles de la Oferta</h1>}
 
-      {validationError && <p className="error-message">{validationError}</p>}
       {error && <p className="error-message">{error}</p>}
+      {validationError && <p className="error-message">{validationError}</p>}
 
       {/* SELECT FOOD */}
       <label>Producto asociado</label>
@@ -32,9 +41,6 @@ export default function CRUDOffer() {
         disabled={mode === "delete" || mode === "details"}      
         >
         <option value="">--Selecciona un producto--</option>
-        {console.log("foods ids:", foods.map(f => f.id))!}
-        {console.log("idFood:", formOffer.idFood)!}
-        {console.log("match:", foods.some(f => f.id.toString() === formOffer.idFood))!}
           
         {foods.map((f) => (
           <option key={f.id} value={f.id}>
@@ -45,15 +51,6 @@ export default function CRUDOffer() {
       
       {/* CAMPOS DE LA OFERTA */}
       <div className="offer-inputs">
-        <label>Nombre de la oferta</label>
-        <input
-          type="text"
-          name="offerName"
-          value={formOffer.offerName}
-          onChange={handleChange}
-          disabled={mode === "delete" || mode === "details"}
-        />
-
         <label>Fecha inicio</label>
         <input
           type="date"
@@ -89,6 +86,14 @@ export default function CRUDOffer() {
         {mode === "delete" && <button className="btn-delete" onClick={handleSubmit}>Eliminar</button>}
         <button className="btn-back" onClick={() => window.history.back()}>Volver</button>
       </div>
+      {showPopup && (
+        <PopUp 
+          text={optionShowPopup.text}
+          route={optionShowPopup.route}
+          visible={optionShowPopup.visible}
+          message={optionShowPopup.message}
+        />
+      )}
     </div>
   );
 }

@@ -35,10 +35,13 @@ export default function Profile() {
    if (loadingProfile) {
       return <Loading />;
     }
-    if (error) return <p className="empty-history">{error}</p>;
-  
-  return (
-    <div className="profile-container">
+    
+    if(profile === null) {
+      return <p className="empty-history">{error}</p>;
+    }
+    
+    return (
+      <div className="profile-container">
       <h1 className="profile-title">Mi perfil</h1>
 
       <div className="profile-box">

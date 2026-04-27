@@ -8,7 +8,6 @@ import { useParams } from "react-router-dom";
 import type { Food } from "../../../types/foodResponse";
 import { deleteFood, getFoodById, postAddFood, putEditFood } from "../../../services/foodService";
 import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
-import { PopUp } from "../../../components/PopUp/PopUp";
 
 export const useFoodCRUD = () => {
     const { action, id } = useParams();
@@ -17,6 +16,7 @@ export const useFoodCRUD = () => {
     const [categories, setCategories] = useState<CategoryResponse[]>([]);
     const [ingredients, setIngredients] = useState<IngredientsResponse[]>([]);
     const [error, setError] = useState("");
+    const [isLoadingData, setIsLoadingData] = useState(true);
     const [formFood, setFormFood] = useState<Omit<Food, 'id'>>({
         name: "",
         price: 0,
@@ -36,6 +36,9 @@ export const useFoodCRUD = () => {
     useEffect(()=>{
         if (loading) return;
         if(!token) return;
+        
+        setIsLoadingData(true);
+        
         if(mode === "edit" || mode === "delete" || mode === "details"){
             const fetchGetFood = async () => {
                 try {
@@ -70,12 +73,14 @@ export const useFoodCRUD = () => {
 
                 const resIngredients = await getAllIngredients(token!);
                 setIngredients(resIngredients);
+                setIsLoadingData(false);
             } catch (error) {
                 if (error instanceof TypeError && error.message === "Failed to fetch") {
                     setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
                     return null;
                 }
                 setError(error instanceof Error ? error.message : "No se puede cargar los datos en este momento");
+                setIsLoadingData(false);
                 return null;
             }
         }
@@ -150,7 +155,7 @@ export const useFoodCRUD = () => {
     
        if(mode === "details") return;
        if(mode === "add"){
-        postAddFood(formFood, selectedIngredients, token!);
+        await postAddFood(formFood, selectedIngredients, token!);
         setOptionShowPopup({
             text: 'Producto creado',
             message: 'El producto ha sido creado correctamente.',
@@ -160,7 +165,7 @@ export const useFoodCRUD = () => {
         setShowPopup(true);
         
        }else if(mode === "edit"){
-        putEditFood(Number(id), formFood, selectedIngredients, token!);
+        await putEditFood(Number(id), formFood, selectedIngredients, token!);
         setOptionShowPopup({
             text: 'Producto editado',
             message: 'El producto ha sido editado correctamente.',
@@ -197,6 +202,7 @@ export const useFoodCRUD = () => {
         ingredients,
         formFood,
         selectedIngredients,
+        isLoadingData,
         error,
         mode,
         validationError,

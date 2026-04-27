@@ -1,27 +1,33 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 
-import { getAllFood, getFoodById } from "../../../services/foodService";
+import { getAllFood } from "../../../services/foodService";
 /*import { getOfferById, createOffer, updateOffer, deleteOffer } from "../../../services/offerService";*/
 import type { Food } from "../../../types/foodResponse";
-import type { OfferResponse } from "../../../types/offer";
-import { getOfferById } from "../../../services/offerService";
+import type { OfferRequest, OfferResponse } from "../../../types/offer";
+import { deleteOffer, getOfferById, postAddOffer, putUpdateOffer } from "../../../services/offerService";
 
 export const useOfferCrud = () => {
     const { action, id } = useParams();
     const mode = action;
-    const navigate = useNavigate();
     const { token, loading } = useAuth();
     const [foods, setFoods] = useState<Food []>([]);
     const [error, setError] = useState("");
     const [validationError, setValidationError] = useState("");
-    const [formOffer, setFormOffer] = useState({
-        idFood: "",
-        offerName: "",
+    const [isLoadingData, setIsLoadingData] = useState(true);
+    const [showPopup, setShowPopup] = useState(false);
+    const [optionShowPopup, setOptionShowPopup] = useState({
+        text: '',
+        message: '',
+        route: '',
+        visible: false,
+    });
+    const [formOffer, setFormOffer] = useState<OfferRequest>({
+        idFood: 0,
         startDate: "",
         endDate: "",
-        pointsCost: ""
+        pointsCost: 0
     });
 
     // -----------------------------
@@ -29,6 +35,8 @@ export const useOfferCrud = () => {
     // -----------------------------
     useEffect(() => {
         if (loading || !token) return;
+
+        setIsLoadingData(true);
 
         const fetchData = async () => {
             try {
@@ -40,19 +48,21 @@ export const useOfferCrud = () => {
                 if (mode !== "add") {
                     const offerRes : OfferResponse = await getOfferById(Number(id), token);
                     setFormOffer({
-                        idFood: offerRes.idFood.toString(),
-                        offerName: offerRes.name,
+                        idFood: offerRes.idFood,
                         startDate: offerRes.startDate.split("T")[0],
                         endDate: offerRes.endDate.split("T")[0],
-                        pointsCost: offerRes.pointsCost.toString()
+                        pointsCost: offerRes.pointsCost
                     });
                 }
+                setIsLoadingData(false);
             } catch (err) {
                 if (err instanceof TypeError && err.message === "Failed to fetch") {
                     setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+                    setIsLoadingData(false);
                     return null;
                 }
                 setError(err instanceof Error ? err.message : "No se pueden cargar los datos en este momento");
+                setIsLoadingData(false);
                 return null;
             }
         };
@@ -76,11 +86,6 @@ export const useOfferCrud = () => {
     const validate = () => {
         if (!formOffer.idFood) {
             setValidationError("Debes seleccionar un producto.");
-            return false;
-        }
-
-        if (!formOffer.offerName.trim()) {
-            setValidationError("El nombre de la oferta es obligatorio.");
             return false;
         }
 
@@ -115,18 +120,47 @@ export const useOfferCrud = () => {
 
         try {
             if (mode === "add") {
-                await createOffer(formOffer, token);
+                await postAddOffer(formOffer, token!);
+                setOptionShowPopup({
+                    text: 'Oferta creada',
+                    message: 'La oferta ha sido creada correctamente.',
+                    route: '/offer',
+                    visible: true,
+                });
+                setShowPopup(true);
             }
 
             if (mode === "edit") {
-                await updateOffer(id!, formOffer, token);
+                await putUpdateOffer(Number(id), formOffer, token!);
+                setOptionShowPopup({
+                    text: 'Oferta editada',
+                    message: 'La oferta ha sido editada correctamente.',
+                    route: '/offer',
+                    visible: true,
+                });
+                setShowPopup(true);
             }
 
             if (mode === "delete") {
-                await deleteOffer(id!, token);
+                try {
+                    await deleteOffer(Number(id), token!);
+                    setOptionShowPopup({
+                        text: 'Oferta eliminada',
+                        message: 'La oferta ha sido eliminada correctamente.',
+                        route: '/offer',
+                        visible: true,
+                    });
+                } catch (error) {
+                    setOptionShowPopup({
+                        text: 'Error al eliminar',
+                        message: error instanceof Error ? error.message : "Error desconocido",
+                        route: '/offer',
+                        visible: true,
+                    });
+                }
+                setShowPopup(true);
             }
 
-            navigate("/menu-offer");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Error desconocido");
         }
@@ -136,8 +170,11 @@ export const useOfferCrud = () => {
         foods,
         formOffer,
         error,
+        showPopup,
+        optionShowPopup,
         validationError,
         mode,
+        isLoadingData,
         handleChange,
         handleSubmit
     };
