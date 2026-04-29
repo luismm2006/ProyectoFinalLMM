@@ -1,0 +1,171 @@
+/* CONTENEDOR GENERAL - FORMULARIO CENTRADO */
+
+.create-product-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: "Poppins", sans-serif;
+}
+
+/* TÍTULO */
+
+.create-product-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* LABELS */
+
+.create-product-container label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* INPUTS */
+
+.create-product-container input[type='text'],
+.create-product-container input[type='number'],
+.create-product-container input[type='date'],
+.create-product-container select,
+.create-product-container textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.create-product-container input[type='text']:focus,
+.create-product-container input[type='number']:focus,
+.create-product-container input[type='date']:focus,
+.create-product-container select:focus,
+.create-product-container textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* INPUTS DESHABILITADOS */
+
+.create-product-container input:disabled,
+.create-product-container select:disabled,
+.create-product-container textarea:disabled {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* MENSAJES DE ERROR */
+
+.error-message {
+  background: #ff4d4d;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.success-message {
+  color: #28a745;
+  font-weight: 600;
+  margin: 15px 0;
+  padding: 12px;
+  background-color: #e6ffe6;
+  border-left: 4px solid #28a745;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* SECTION INPUTS */
+
+.product-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ---------------------- */
+/*        BOTONES         */
+/* ---------------------- */
+
+.personalizar-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.personalizar-buttons button {
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+  max-width: 200px;
+}
+
+/* BTN ADD */
+.btn-add {
+  background: #00BFFF;
+  color: #000;
+}
+
+.btn-add:hover {
+  background: #0099cc;
+}
+
+/* BTN EDIT */
+.btn-edit {
+  background: #FFD700;
+}
+
+.btn-edit:hover {
+  background: #e6c200;
+}
+
+/* BTN DELETE */
+.btn-delete {
+  background: #FF4500;
+}
+
+.btn-delete:hover {
+  background: #d93636;
+}
+
+/* BTN BACK */
+.btn-back {
+  background: #FF4500;
+}
+
+.btn-back:hover {
+  background: #cc3600;
+}
+
+/* ---------------------- */
+/*   RESPUESTAS          */
+/* ---------------------- */
+
+@media (max-width: 600px) {
+  .create-product-container {
+    padding: 20px;
+  }
+
+  .create-product-container h1 {
+    font-size: 24px;
+  }
+}

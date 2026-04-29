@@ -1,0 +1,85 @@
+/* ---------------------- */
+/*   TARJETA CATEGORÍA    */
+/* ---------------------- */
+
+.category-card {
+  border: 4px solid #D8BFD8;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 10px;
+  background: white;
+  transition: 0.2s;
+  width: 350px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: #007bff;
+}
+
+/* NOMBRE CATEGORÍA */
+.category-name {
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* ---------------------- */
+/*        BOTONES         */
+/* ---------------------- */
+
+.offer-buttons button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 3px solid black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* DETALLES */
+.admin-btn-detalles {
+  background: #00BFFF;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 3px solid black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-btn-detalles:hover {
+  background: #0099cc;
+}
+
+/* ELIMINAR */
+.admin-btn-eliminar {
+  background: #FF4C4C;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 3px solid black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-btn-eliminar:hover {
+  background: #d93636;
+}
+
+/* EDITAR */
+.admin-btn-editar {
+  background: #FFD700;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 3px solid black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-btn-editar:hover {
+  background: #e6c200;
+}

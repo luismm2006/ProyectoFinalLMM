@@ -12,10 +12,13 @@ import PrivateRoute from './routes/PrivateRoute'
 import CartPage from './pages/Cart/Cart'
 import History from './pages/History/History'
 import MenuOffer from './pages/MenuOffer/MenuOffer'
+import MenuCategory from './pages/MenuCategory/MenuCategory'
 import Profile from './pages/Profile/Profile'
 import AdminRoute from './routes/AdminRoute'
-import CRUDFood from './pages/CRUDFoodAdmin/CRUDFood'
-import CRUDOffer from './pages/CRUDOfferAdmin/CRUDOffer'
+import CRUDFood from './pages/ActionsAdmin/CRUDFoodAdmin/CRUDFood'
+import CRUDOffer from './pages/ActionsAdmin/CRUDOfferAdmin/CRUDOffer'
+import CRUDCategory from './pages/ActionsAdmin/CRUDCategoryAdmin/CRUDCategory'
+
 
 function App() {
 
@@ -32,6 +35,7 @@ function App() {
                 <Route path="/home" element={<HomePage />} />
                 <Route path="/menu" element={<Menu />} />
                 <Route path='/offer' element={<MenuOffer />} />
+                <Route path='/menucategory' element={<MenuCategory />} />
 
                 <Route path="/customize/:id" element={<PrivateRoute><Customize /></PrivateRoute>}></Route>
                 <Route path="/cart" element={<PrivateRoute><CartPage /></PrivateRoute>} />
@@ -43,6 +47,8 @@ function App() {
                 <Route path='/CRUDFood/:action/:id' element={<AdminRoute><CRUDFood/></AdminRoute>}></Route>
                 <Route path='/CRUDOffer/:action' element={<AdminRoute><CRUDOffer/></AdminRoute>}></Route>
                 <Route path='/CRUDOffer/:action/:id' element={<AdminRoute><CRUDOffer/></AdminRoute>}></Route>
+                <Route path='/CRUDCategory/:action' element={<AdminRoute><CRUDCategory/></AdminRoute>}></Route>
+                <Route path='/CRUDCategory/:action/:id' element={<AdminRoute><CRUDCategory/></AdminRoute>}></Route>
                 <Route path='*' element={<HomePage />} />
               </Route>
             </Routes>

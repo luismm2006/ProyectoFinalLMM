@@ -32,10 +32,12 @@ export default function Header() {
           {token ? (
             role === "admin" ? (
               <>
+                <NavLink to="/menucategory" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                  Categorias
+                </NavLink>
                 <NavLink to="/profile" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                   Perfil
                 </NavLink>
-
                 <button className="btn-logout" onClick={() => setShowPopup(true)}>
                   Cerrar Sesión
                 </button>

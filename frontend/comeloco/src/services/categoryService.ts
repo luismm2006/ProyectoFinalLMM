@@ -17,6 +17,68 @@ export async function getAllCategories() : Promise<CategoryResponse[]> {
     return data;
 }
 
+export async function getCategoryById(id: number) : Promise<CategoryResponse> {
+    const res  = await fetch(URL + "categories/" + id, {
+        method: "GET", 
+        headers: { "Content-Type": "application/json" }, 
+    })
+    if(!res.ok){
+        const errorText = await res.json(); 
+        throw new Error(errorText.messages[0]);
+    }
+    const data = await res.json();
+    return data;
+}
+
+export async function postAddCategory(formCategory: Omit<CategoryResponse, 'id'>, token: string) : Promise<CategoryResponse> {
+    const res  = await fetch(URL + "admin/categories", {
+        method: "POST", 
+        headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }, 
+        body: JSON.stringify(formCategory)
+    })
+    if(!res.ok){
+        const errorText = await res.json(); 
+        throw new Error(errorText.messages[0]);
+    }
+    const data = await res.json();
+    return data;
+}
+
+export async function putEditCategory(id: number, formCategory: Omit<CategoryResponse, 'id'>, token: string) : Promise<CategoryResponse> {
+    const res  = await fetch(URL + "admin/categories/" + id, {
+        method: "PUT", 
+        headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }, 
+        body: JSON.stringify(formCategory)
+    })
+    if(!res.ok){
+        const errorText = await res.json(); 
+        throw new Error(errorText.messages[0]);
+    }
+    const data = await res.json();
+    return data;
+}
+
+export async function deleteCategory(id: number, token: string) : Promise<void> {
+    const res  = await fetch(URL + "admin/categories/" + id, {
+        method: "DELETE", 
+        headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }, 
+    })
+    if(!res.ok){
+        const errorText = await res.json(); 
+        throw new Error(errorText.messages[0]);
+    }   
+    return;
+}
+
 export async function getFoodByCategory(id: number) : Promise<Food[]> {
     const res  = await fetch(URL + "categories/" + id + "/foods", {
         method: "GET", 

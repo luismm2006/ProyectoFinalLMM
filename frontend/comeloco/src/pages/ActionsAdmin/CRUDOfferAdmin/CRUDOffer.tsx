@@ -1,7 +1,7 @@
-import { PopUp } from "../../components/PopUp/PopUp";
+import Loading from "../../../components/Loading/Loading";
+import { PopUp } from "../../../components/PopUp/PopUp";
 import "./CRUDOffer.css";
 import { useOfferCrud } from "./Hooks/useOfferCRUD";
-import Loading from "../../components/Loading/Loading";
 
 export default function CRUDOffer() {
   const {

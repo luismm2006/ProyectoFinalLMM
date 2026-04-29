@@ -1,7 +1,7 @@
-import { PopUp } from "../../components/PopUp/PopUp";
+import Loading from "../../../components/Loading/Loading";
+import { PopUp } from "../../../components/PopUp/PopUp";
 import "./CRUDFood.css";
 import { useFoodCRUD } from "./Hooks/useFoodCRUD";
-import Loading from "../../components/Loading/Loading";
 export default function CRUDFood() {
 
   const {

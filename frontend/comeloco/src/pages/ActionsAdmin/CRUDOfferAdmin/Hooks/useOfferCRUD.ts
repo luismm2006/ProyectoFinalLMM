@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useAuth } from "../../../context/AuthContext";
+import type { Food } from "../../../../types/foodResponse";
+import { useAuth } from "../../../../context/AuthContext";
+import type { OfferRequest, OfferResponse } from "../../../../types/offer";
+import { getAllFood } from "../../../../services/foodService";
+import { deleteOffer, getOfferById, postAddOffer, putUpdateOffer } from "../../../../services/offerService";
 
-import { getAllFood } from "../../../services/foodService";
-/*import { getOfferById, createOffer, updateOffer, deleteOffer } from "../../../services/offerService";*/
-import type { Food } from "../../../types/foodResponse";
-import type { OfferRequest, OfferResponse } from "../../../types/offer";
-import { deleteOffer, getOfferById, postAddOffer, putUpdateOffer } from "../../../services/offerService";
+
 
 export const useOfferCrud = () => {
     const { action, id } = useParams();
@@ -30,9 +30,6 @@ export const useOfferCrud = () => {
         pointsCost: 0
     });
 
-    // -----------------------------
-    // CARGA INICIAL
-    // -----------------------------
     useEffect(() => {
         if (loading || !token) return;
 
@@ -70,9 +67,7 @@ export const useOfferCrud = () => {
         fetchData();
     }, [loading, token, mode, id]);
 
-    // -----------------------------
-    // MANEJAR CAMBIOS
-    // -----------------------------
+  
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
     ) => {
@@ -80,9 +75,6 @@ export const useOfferCrud = () => {
     };
 
 
-    // -----------------------------
-    // VALIDACIÓN
-    // -----------------------------
     const validate = () => {
         if (!formOffer.idFood) {
             setValidationError("Debes seleccionar un producto.");
@@ -112,9 +104,7 @@ export const useOfferCrud = () => {
         return true;
     };
 
-    // -----------------------------
-    // SUBMIT
-    // -----------------------------
+   
     const handleSubmit = async () => {
         if (!validate()) return;
 

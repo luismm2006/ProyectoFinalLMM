@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../../context/AuthContext";
-import type { CategoryResponse } from "../../../types/category";
-import { getAllCategories } from "../../../services/categoryService";
-import { getAllIngredients } from "../../../services/ingredientsService";
-import type { IngredientCustomResponse, IngredientsResponse } from "../../../types/ingredient";
+
 import { useParams } from "react-router-dom";
-import type { Food } from "../../../types/foodResponse";
-import { deleteFood, getFoodById, postAddFood, putEditFood } from "../../../services/foodService";
-import { getIngredientsFoodByFoodId } from "../../../services/ingredientsFoodService";
+import type { CategoryResponse } from "../../../../types/category";
+import { useAuth } from "../../../../context/AuthContext";
+import type { IngredientCustomResponse, IngredientsResponse } from "../../../../types/ingredient";
+import type { Food } from "../../../../types/foodResponse";
+import { deleteFood, getFoodById, postAddFood, putEditFood } from "../../../../services/foodService";
+import { getIngredientsFoodByFoodId } from "../../../../services/ingredientsFoodService";
+import { getAllCategories } from "../../../../services/categoryService";
+import { getAllIngredients } from "../../../../services/ingredientsService";
+
 
 export const useFoodCRUD = () => {
     const { action, id } = useParams();
@@ -90,9 +92,6 @@ export const useFoodCRUD = () => {
     
     
 
-    // -----------------------------
-    // MANEJAR CAMBIOS DEL PRODUCTO
-    // -----------------------------
     const handleChange = (e : React.ChangeEvent<HTMLInputElement> | string) => {
         if (typeof e === "string") {
             setFormFood({ ...formFood, categoryName: e });
@@ -135,7 +134,6 @@ export const useFoodCRUD = () => {
             return false;
         }
 
-        // VALIDACIÓN DE INGREDIENTES (solo si no es bebida o patatas)
         if (formFood.categoryName !== "Bebida" && formFood.categoryName !== "Patatas") {
             if (selectedIngredients.length === 0) {
                 setValidationError("Debes seleccionar al menos un ingrediente.");
@@ -145,9 +143,7 @@ export const useFoodCRUD = () => {
 
         return true;
     }
-    // -----------------------------
-    // CREAR PRODUCTO
-    // -----------------------------
+    
     const [validationError, setValidationError] = useState("");
     const handleSubmit = async() => {
     
