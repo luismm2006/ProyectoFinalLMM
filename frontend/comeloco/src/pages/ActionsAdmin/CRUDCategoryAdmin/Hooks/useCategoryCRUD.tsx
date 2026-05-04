@@ -31,7 +31,7 @@ export const useCategoryCRUD = () => {
         if (mode === "edit" || mode === "delete" || mode === "details") {
             const fetchGetCategory = async () => {
                 try {
-                    const res: CategoryResponse = await getCategoryById(Number(id));
+                    const res: CategoryResponse = await getCategoryById(Number(id), token!);
                     setFormCategory({
                         name: res.name,
                     });

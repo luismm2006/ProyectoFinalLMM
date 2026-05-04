@@ -17,10 +17,13 @@ export async function getAllCategories() : Promise<CategoryResponse[]> {
     return data;
 }
 
-export async function getCategoryById(id: number) : Promise<CategoryResponse> {
-    const res  = await fetch(URL + "categories/" + id, {
+export async function getCategoryById(id: number, token: string) : Promise<CategoryResponse> {
+    const res  = await fetch(URL + "admin/categories/" + id, {
         method: "GET", 
-        headers: { "Content-Type": "application/json" }, 
+        headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }, 
     })
     if(!res.ok){
         const errorText = await res.json(); 

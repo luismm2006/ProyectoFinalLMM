@@ -128,17 +128,15 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
 
         setProducts(data);
 
-      }  catch (error) {
-
-                if (error instanceof TypeError && error.message === "Failed to fetch") {
-                    setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
-                } else {
-                    setError(error instanceof Error ? error.message : "No se puede cargar el historial en este momento");
-                }
-
-            } finally {
-                setLoadingCustom(false);
-            }
+      } catch (error) {
+        setProducts([]);
+        if (error instanceof TypeError && error.message === "Failed to fetch") {
+          setError("No se pudo conectar con el servidor. Inténtalo más tarde.");
+          return;
+        }
+        setError(error instanceof Error ? error.message : "No se pueden cargar los productos en este momento.");
+        return;
+      }
     });
   };
 

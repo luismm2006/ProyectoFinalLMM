@@ -155,7 +155,7 @@ export const useFoodCRUD = () => {
         setOptionShowPopup({
             text: 'Producto creado',
             message: 'El producto ha sido creado correctamente.',
-            route: 'menu',
+            route: '/menu',
             visible: true,
         });
         setShowPopup(true);
@@ -165,7 +165,7 @@ export const useFoodCRUD = () => {
         setOptionShowPopup({
             text: 'Producto editado',
             message: 'El producto ha sido editado correctamente.',
-            route: 'menu',
+            route: '/menu',
             visible: true,
         });
         setShowPopup(true);
@@ -176,7 +176,7 @@ export const useFoodCRUD = () => {
             setOptionShowPopup({
                 text: 'Producto eliminado',
                 message: 'El producto ha sido eliminado correctamente.',
-                route: 'menu',
+                route: '/menu',
                 visible: true,
             });
 
@@ -184,7 +184,7 @@ export const useFoodCRUD = () => {
             setOptionShowPopup({
                 text: 'Error al eliminar',
                 message: error instanceof Error ? error.message : "Error desconocido",
-                route: 'menu',
+                route: '/menu',
                 visible: true,
             });
         }
