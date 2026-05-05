@@ -1,102 +1,40 @@
-import React, { useEffect, useState } from 'react';
-
+import { useState } from 'react';
 import './MenuOffer.css';
-
-
 import { useAuth } from '../../context/AuthContext.tsx';
-
-import { getAllCategories } from '../../services/categoryService.ts';
-
 import type { CategoryResponse } from '../../types/category';
-
 import { PopUp } from '../../components/PopUp/PopUp.tsx';
-
 import CardItemOffer from './CardItemMenuOffer/CardItemOffer.tsx';
-
 import type { OfferResponse } from '../../types/offer';
-
 import { useMenuOffer } from './Hooks/useMenuOffer.tsx';
 import { useNavigate } from 'react-router-dom';
 import Loading from '../../components/Loading/Loading.tsx';
-
  
-
 export default function MenuOffer() {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [error, setError] = useState<string>('');
-
   const [offer, setOffer] = useState<OfferResponse[]>([]);
-
   const [category, setCategory] = useState<CategoryResponse>({
-
     id: 0,
-
     name: 'Todos',
-
   });
-
-  const [categories, setCategories] = useState<CategoryResponse[]>([]);
-
- 
-
   const {
-
     handleGetAllOffer,
-
     handleGetOfferByCategory,
-
     handleAddToCart,
-
+    categories,
     showPopup,
-
     optionsPopup,
-
     loading,
-
   } = useMenuOffer({ setOffer, setError });
-
- 
-
   const { token, role, points } = useAuth();
 
- 
-
-  useEffect(() => {
-
-    const fetchOffer = async () => {
-
-      handleGetAllOffer();
-
-      try {
-
-        const dataCategories: CategoryResponse[] = await getAllCategories();
-
-        setCategories(dataCategories);
-
-      } catch (error) {
-
-        // Si falla cargar categorías, solo no las mostramos
-
-        // El error principal ya está manejado en handleGetAllOffer
-
-      }
-
-    };
-
-    fetchOffer();
-
-  }, []);
+  
 
  
-
   const filteredProducts = offer.filter(offer =>
-
     offer.name.toLowerCase().includes(search.toLowerCase())
-
   );
-
- 
 
   if (loading) {
     return <Loading />;

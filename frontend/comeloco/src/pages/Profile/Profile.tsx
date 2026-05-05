@@ -1,28 +1,15 @@
 import Loading from "../../components/Loading/Loading";
 import { PopUp } from "../../components/PopUp/PopUp";
-import { useAuth } from "../../context/AuthContext";
-import type { ProfileResponse } from "../../types/profile";
 import { useProfile } from "./Hooks/useProfile";
 import "./Profile.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function Profile() {
-  const [profile, setProfile] = useState<ProfileResponse | null>(null);
+  
   const [error, setError] = useState<string>("");
-  const [form, setForm] = useState({ name: "", email: "" });
-  const { handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup, loadingProfile } = useProfile({
-    setProfile,
+  const { handleUpdateProfile, formError, setFormError, validateForm, setForm,showPopup, profile, form, optionsPopup, loadingProfile } = useProfile({
     setError
   });
-
-  useEffect(() => {
-    if (profile) {
-      setForm({
-        name: profile.name,
-        email: profile.email
-      });
-    }
-  }, [profile]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updated = { ...form, [e.target.name]: e.target.value };

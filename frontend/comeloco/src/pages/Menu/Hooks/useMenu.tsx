@@ -1,4 +1,4 @@
-import { getFoodByCategory } from '../../../services/categoryService.ts';
+import { getAllCategories, getFoodByCategory } from '../../../services/categoryService.ts';
 
 import { getAllFood } from '../../../services/foodService.ts';
 
@@ -10,7 +10,8 @@ import type { Food } from '../../../types/foodResponse';
 
 import { useAuth } from '../../../context/AuthContext.tsx';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { CategoryResponse } from '../../../types/category.ts';
 
  
 
@@ -35,6 +36,7 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
   const [pending, setPending] = useState(false);
 
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
 
 
   const [optionsPopup, setOptionsPopup] = useState({
@@ -79,7 +81,19 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
   };
 
 
-
+  useEffect(() => {
+      const fetchProducts = async () => {
+        handleGetAllFood();
+        try {
+          const dataCategories: CategoryResponse[] = await getAllCategories();
+          setCategories(dataCategories);
+        } catch (error) {
+          // Si falla cargar categorías, solo no las mostramos
+          // El error principal ya está manejado en handleGetAllFood
+        }
+      };
+      fetchProducts();
+    }, []);
  
 
   const handleGetFoodByCategory = async (categoryId: number) => {
@@ -211,19 +225,13 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
   };
 
   return {
-
     handleGetFoodByCategory,
-
     handleGetAllFood,
-
     handleAddToCart,
-
     showPopup,
-
+    categories,
     optionsPopup,
-
     loading: loading || pending,
-
   };
 
 };

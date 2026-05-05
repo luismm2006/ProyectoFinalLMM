@@ -1,11 +1,11 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { CartItemOffer, OfferResponse } from '../../../types/offer';
 
 import { getAllOffer } from '../../../services/offerService.ts';
 
-import { getOfferByCategory } from '../../../services/categoryService.ts';
-import { set } from 'react-hook-form';
+import { getAllCategories, getOfferByCategory } from '../../../services/categoryService.ts';
+import type { CategoryResponse } from '../../../types/category.ts';
 
  
 
@@ -20,31 +20,20 @@ interface useMenuType {
  
 
 export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
-
   const [showPopup, setShowPopup] = useState(false);
-
   const [loading, setLoading] = useState(false);
-
-  
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [optionsPopup, setOptionsPopup] = useState({
-    
     text: '',
-    
     message: '',
-    
     route: '',
-    
     visible: false,
-    
   });
-  
   const [pending, setPending] = useState(false); // Oculta contenido mientras se espera
   const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   const LOADING_DELAY = 300;
-
   // Función auxiliar para manejar operaciones asincrónicas con delay en el loader
-
   const startAsyncOperation = async (operation: () => Promise<void>) => {
 
     // SOLO ocultamos contenido en la carga inicial
@@ -70,7 +59,20 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
     }
   };
 
- 
+  useEffect(() => {
+  
+      const fetchOffer = async () => {
+        handleGetAllOffer();
+        try {
+          const dataCategories: CategoryResponse[] = await getAllCategories();
+          setCategories(dataCategories);
+        } catch (error) {
+          // Si falla cargar categorías, solo no las mostramos
+          // El error principal ya está manejado en handleGetAllOffer
+        }
+      };
+      fetchOffer();
+    }, []);
 
   const handleGetAllOffer = async () => {
     await startAsyncOperation(async () => {
@@ -186,21 +188,14 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
   };
 
   return {
-
     handleGetAllOffer,
-
     handleGetOfferByCategory,
-
     handleAddToCart,
-
     showPopup,
-
+    categories,
     optionsPopup,
-
     loading: loading || pending, // Mostrar loader mientras pending O loading
-
   };
-
 };
 
  

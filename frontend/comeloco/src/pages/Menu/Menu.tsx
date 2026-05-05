@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import './Menu.css';
 import type { Food } from '../../types/foodResponse';
 import CardItem from './CardItemMenu/CardItem.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { getAllCategories } from '../../services/categoryService.ts';
 import type { CategoryResponse } from '../../types/category';
 import { useMenu } from './Hooks/useMenu.tsx';
 import { PopUp } from '../../components/PopUp/PopUp.tsx';
 import { useNavigate } from 'react-router-dom';
 import Loading from '../../components/Loading/Loading.tsx';
-
- 
 
 export default function Menu() {
 
@@ -22,30 +19,16 @@ export default function Menu() {
     id: 0,
     name: 'Todos',
   });
-  const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const {
     handleGetFoodByCategory,
     handleGetAllFood,
     handleAddToCart,
     showPopup,
+    categories,
     optionsPopup,
     loading,
   } = useMenu({ setProducts, setError });
   const { token, role } = useAuth();
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      handleGetAllFood();
-      try {
-        const dataCategories: CategoryResponse[] = await getAllCategories();
-        setCategories(dataCategories);
-      } catch (error) {
-        // Si falla cargar categorías, solo no las mostramos
-        // El error principal ya está manejado en handleGetAllFood
-      }
-    };
-    fetchProducts();
-  }, []);
 
   if (loading) {
     return <Loading />;

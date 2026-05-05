@@ -4,15 +4,16 @@ import { getProfile, putUpdateProfile } from "../../../services/profileService";
 import { useAuth } from "../../../context/AuthContext";
 
 interface useProfileType {
-  setProfile: (profile: ProfileResponse) => void;
   setError: (error: string) => void;
 }
 
-export const useProfile = ({ setProfile, setError }: useProfileType) => {
+export const useProfile = ({ setError }: useProfileType) => {
   const { token, loading } = useAuth();
   const [loadingProfile, setLoadingProfile] = useState(false);
   const [formError, setFormError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
+  const [profile, setProfile] = useState<ProfileResponse | null>(null);
+  const [form, setForm] = useState({ name: "", email: "" });
   const [optionsPopup, setOptionsPopup] = useState({
     text: "",
     message: "",
@@ -45,7 +46,14 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
     setLoadingProfile(true);
     handleGetProfile();
   }, [token, loading]);
-
+  useEffect(() => {
+    if (profile) {
+      setForm({
+        name: profile.name,
+        email: profile.email
+      });
+    }
+  }, [profile]);
   const handleUpdateProfile = async (
     infoProfileUpdate: ProfileUpdateRequest
   ): Promise<ProfileResponse | null> => {
@@ -82,5 +90,5 @@ export const useProfile = ({ setProfile, setError }: useProfileType) => {
     return "";
   };
 
-  return { handleGetProfile, handleUpdateProfile, formError, setFormError, validateForm, showPopup, optionsPopup, loadingProfile };
+  return { handleGetProfile, handleUpdateProfile, formError, setFormError, setForm ,validateForm, form, profile,showPopup, optionsPopup, loadingProfile };
 };
