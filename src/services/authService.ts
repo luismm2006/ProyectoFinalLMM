@@ -2,7 +2,7 @@ import type { LoginInputs, LoginResponse, RegisterInputs, RegisterResponse } fro
 
 
 
-const URLAuth = "http://localhost:8080/api/auth/";
+const URLAuth = "https://comeloco.onrender.com/api/auth/";
 export async function postRegister(userRegister : RegisterInputs) : Promise<RegisterResponse>{
 
     const res  = await fetch(URLAuth + "register", {

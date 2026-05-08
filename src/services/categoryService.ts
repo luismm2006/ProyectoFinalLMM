@@ -2,7 +2,7 @@ import type { CategoryResponse } from "../types/category";
 import type { Food } from "../types/foodResponse";
 import type { OfferResponse } from "../types/offer";
 
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 
 export async function getAllCategories() : Promise<CategoryResponse[]> {
     const res  = await fetch(URL + "categories", {

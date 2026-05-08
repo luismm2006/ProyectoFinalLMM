@@ -1,6 +1,6 @@
 import type { OfferRequest, OfferResponse } from "../types/offer";
 
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 export async function getAllOffer() : Promise<OfferResponse[]> {
     const res  = await fetch(URL + "offers", {
         method: "GET", 

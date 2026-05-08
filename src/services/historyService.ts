@@ -1,6 +1,6 @@
 import type { HistoryResponse } from "../types/historyResponse";
 
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 
 export async function getHistory(token : string) : Promise<HistoryResponse[]> {
     const res  = await fetch(URL + "order", {

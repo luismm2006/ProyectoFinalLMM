@@ -1,5 +1,5 @@
 import type { CartItem, PurchaseInvoiceResponse } from "../types/cart";
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 export async function postPurchaseInvoice(cartItems : CartItem[], token: string) : Promise<PurchaseInvoiceResponse> {
     const payload = cartItems.map(item => ({
         idFood: item.idFood ?? null,

@@ -1,6 +1,6 @@
 import type { IngredientCustomResponse } from "../types/ingredient";
 
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 
 export async function getIngredientsFoodByFoodId(id: number, token: string): Promise<IngredientCustomResponse[]> {
     const res = await fetch(URL + "foods/" + id + "/ingredients", {

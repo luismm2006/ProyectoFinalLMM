@@ -1,7 +1,7 @@
 import type { ProfileResponse, ProfileUpdateRequest } from "../types/profile";
 
 
-const URL = "http://localhost:8080/api/";
+const URL = "https://comeloco.onrender.com/api/";
 export async function getProfile(token : string) : Promise<ProfileResponse> {
     const res  = await fetch(URL + "user/profile", {
         method: "GET", 
