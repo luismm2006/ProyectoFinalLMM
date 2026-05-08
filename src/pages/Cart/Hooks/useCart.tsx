@@ -6,6 +6,7 @@ import { postPurchaseInvoice } from "../../../services/cartService";
 export const useCart = () => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const { token, setPoints } = useAuth();
+  const [ispay, setIsPay] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [popupOptions, setPopupOptions] = useState({
     text: "",
@@ -69,11 +70,16 @@ export const useCart = () => {
       setShowPopup(true);
     }
   };
-
+  const handleControlPay = () => {
+    setIsPay(true);
+    handlePay();
+  }
   return {
     cart,
     totalPrice,
     totalPoints,
+    ispay,
+    handleControlPay,
     handleDelete,
     handlePay,
     popupOptions,
