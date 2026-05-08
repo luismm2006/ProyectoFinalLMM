@@ -76,6 +76,11 @@ export const useOfferCrud = () => {
 
 
     const validate = () => {
+        // No validar si es delete o details
+        if (mode === "delete" || mode === "details") {
+            return true;
+        }
+
         if (!formOffer.idFood) {
             setValidationError("Debes seleccionar un producto.");
             return false;

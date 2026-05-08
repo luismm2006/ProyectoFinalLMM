@@ -68,12 +68,14 @@ export default function MenuOffer() {
         ))}
       </div>
       {/* PUNTOS */}
-      <div className="points-container">
-        <div className="points-badge">
-          <span className="points-label">ComePuntos</span>
-          <span className="points-value">{points}</span>
+      {role !== 'admin' && (
+        <div className="points-container">
+          <div className="points-badge">
+            <span className="points-label">ComePuntos</span>
+            <span className="points-value">{points}</span>
+          </div>
         </div>
-      </div>
+      )}
       {/* BUSCADOR */}
       <div className="search-box">
         <label>Buscar:</label>

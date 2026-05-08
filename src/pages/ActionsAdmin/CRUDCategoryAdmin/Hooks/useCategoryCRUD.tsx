@@ -58,6 +58,11 @@ export const useCategoryCRUD = () => {
     };
 
     const validate = () => {
+        // No validar si es delete o details
+        if (mode === "delete" || mode === "details") {
+            return true;
+        }
+
         if (!formCategory.name.trim()) {
             setValidationError("El nombre de la categoría es obligatorio.");
             return false;

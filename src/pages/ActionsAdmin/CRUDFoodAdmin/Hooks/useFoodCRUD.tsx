@@ -109,6 +109,11 @@ export const useFoodCRUD = () => {
     };
 
     const validate = () => {
+        // No validar si es delete o details
+        if (mode === "delete" || mode === "details") {
+            return true;
+        }
+
         if (!formFood.categoryName) {
             setValidationError("Debes seleccionar una categoría.");
             return false;
