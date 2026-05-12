@@ -356,13 +356,11 @@
   .cart-total p {
     margin-bottom: 5px;
     font-size: 0.95rem;
-    color: #666;
   }
 
   .cart-total span {
     text-align: left;
     font-size: 1.3rem;
-    color: #007bff;
   }
 
   .pay-btn {
