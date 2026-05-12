@@ -15,6 +15,7 @@ export default function Customize() {
     error,
     updateQuantity,
     handleAddToCart,
+    isAdding,
     showPopup,
     optionsPopup,
     loading,
@@ -41,6 +42,7 @@ export default function Customize() {
           <CustomizeButtons
             onAdd={handleAddToCart}
             onBack={() => navigate('/menu')}
+            isAdding={isAdding}
           />
         </>
       )}

@@ -10,6 +10,7 @@ interface useProfileType {
 export const useProfile = ({ setError }: useProfileType) => {
   const { token, loading } = useAuth();
   const [loadingProfile, setLoadingProfile] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
   const [formError, setFormError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
@@ -64,6 +65,7 @@ export const useProfile = ({ setError }: useProfileType) => {
   const handleUpdateProfile = async (
     infoProfileUpdate: ProfileUpdateRequest
   ): Promise<ProfileResponse | null> => {
+    setIsUpdating(true);
     try {
       const res: ProfileResponse = await putUpdateProfile(infoProfileUpdate, token!);
       setProfile(res);
@@ -83,6 +85,8 @@ export const useProfile = ({ setError }: useProfileType) => {
       }
       setError(error instanceof Error ? error.message : "No se puede actualizar el perfil en este momento.");
       return null;
+    } finally {
+      setIsUpdating(false);
     }
   };
   const validateForm = (form: { name: string; email: string })=> {
@@ -97,5 +101,5 @@ export const useProfile = ({ setError }: useProfileType) => {
     return "";
   };
   
-  return { handleGetProfile, handleChange, handleUpdateProfile, formError, form, profile,showPopup, optionsPopup, loadingProfile };
+  return { handleGetProfile, handleChange, handleUpdateProfile, formError, form, profile, showPopup, optionsPopup, loadingProfile, isUpdating };
 };

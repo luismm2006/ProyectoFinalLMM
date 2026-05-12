@@ -1,10 +1,10 @@
-export default function CustomizeButtons({ onBack, onAdd }: { onBack: () => void; onAdd: () => void }) {
+export default function CustomizeButtons({ onBack, onAdd, isAdding = false }: { onBack: () => void; onAdd: () => void; isAdding?: boolean }) {
   return (
     <div className="personalizar-buttons">
-      <button className="btn-add" onClick={onAdd}>
+      <button className="btn-add" onClick={onAdd} disabled={isAdding}>
         Añadir
       </button>
-      <button className="btn-back" onClick={onBack}>
+      <button className="btn-back" onClick={onBack} disabled={isAdding}>
         Volver
       </button>
     </div>

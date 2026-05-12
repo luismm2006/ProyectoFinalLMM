@@ -29,6 +29,7 @@ export const useFoodCRUD = () => {
     });
     const [selectedIngredients, setSelectedIngredients] = useState<number[]>([]);
     const [showPopup, setShowPopup] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [optionShowPopup, setOptionShowPopup] = useState({
         text: '',
         message: '',
@@ -155,47 +156,53 @@ export const useFoodCRUD = () => {
         if(!validate()) return;
     
        if(mode === "details") return;
-       if(mode === "add"){
-        await postAddFood(formFood, selectedIngredients, token!);
-        setOptionShowPopup({
-            text: 'Producto creado',
-            message: 'El producto ha sido creado correctamente.',
-            route: '/menu',
-            visible: true,
-        });
-        setShowPopup(true);
-        
-       }else if(mode === "edit"){
-        await putEditFood(Number(id), formFood, selectedIngredients, token!);
-        setOptionShowPopup({
-            text: 'Producto editado',
-            message: 'El producto ha sido editado correctamente.',
-            route: '/menu',
-            visible: true,
-        });
-        setShowPopup(true);
-       } else if (mode === "delete") {
-        try {
-            await deleteFood(Number(id), token!);
-
+       
+       setIsSubmitting(true);
+       try {
+           if(mode === "add"){
+            await postAddFood(formFood, selectedIngredients, token!);
             setOptionShowPopup({
-                text: 'Producto eliminado',
-                message: 'El producto ha sido eliminado correctamente.',
+                text: 'Producto creado',
+                message: 'El producto ha sido creado correctamente.',
                 route: '/menu',
                 visible: true,
             });
-
-        } catch (error) {
+            setShowPopup(true);
+            
+           }else if(mode === "edit"){
+            await putEditFood(Number(id), formFood, selectedIngredients, token!);
             setOptionShowPopup({
-                text: 'Error al eliminar',
-                message: error instanceof Error ? error.message : "Error desconocido",
+                text: 'Producto editado',
+                message: 'El producto ha sido editado correctamente.',
                 route: '/menu',
                 visible: true,
             });
-        }
+            setShowPopup(true);
+           } else if (mode === "delete") {
+            try {
+                await deleteFood(Number(id), token!);
 
-        setShowPopup(true);
-        }
+                setOptionShowPopup({
+                    text: 'Producto eliminado',
+                    message: 'El producto ha sido eliminado correctamente.',
+                    route: '/menu',
+                    visible: true,
+                });
+
+            } catch (error) {
+                setOptionShowPopup({
+                    text: 'Error al eliminar',
+                    message: error instanceof Error ? error.message : "Error desconocido",
+                    route: '/menu',
+                    visible: true,
+                });
+            }
+
+            setShowPopup(true);
+            }
+       } finally {
+           setIsSubmitting(false);
+       }
     };
 
     return {
@@ -204,6 +211,7 @@ export const useFoodCRUD = () => {
         formFood,
         selectedIngredients,
         isLoadingData,
+        isSubmitting,
         error,
         mode,
         validationError,

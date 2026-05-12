@@ -6,9 +6,10 @@ import { useNavigate } from "react-router-dom";
 interface CardItemOfferProps {
   offer: OfferResponse;
   handleAddToCart: (offer: OfferResponse) => void;
+  isAddingToCart?: boolean;
 }
 
-export default function CardItemOffer({ offer, handleAddToCart }: CardItemOfferProps) {
+export default function CardItemOffer({ offer, handleAddToCart, isAddingToCart = false }: CardItemOfferProps) {
   const navigate = useNavigate();
   const { token, role } = useAuth();
 
@@ -48,7 +49,7 @@ export default function CardItemOffer({ offer, handleAddToCart }: CardItemOfferP
         <div className="offer-buttons">
           <button
             className="btn-carrito"
-            disabled={offer.stock === 0 || isExpired}
+            disabled={offer.stock === 0 || isExpired || isAddingToCart}
             onClick={() => handleAddToCart(offer)}
           >
             Añadir al carrito

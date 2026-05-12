@@ -18,6 +18,7 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
   const [loading, setLoading] = useState(false);
   const [pending, setPending] = useState(false);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [optionsPopup, setOptionsPopup] = useState({
     text: '',
@@ -99,6 +100,7 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
   };
 
   const handleAddToCart = async (product: Food) => {
+    setIsAddingToCart(true);
     try {
       const ingredients = await getIngredientsFoodByFoodId(
         product.id,
@@ -130,6 +132,8 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
       } else {
         setError('Error desconocido al añadir al carrito');
       }
+    } finally {
+      setIsAddingToCart(false);
     }
   };
   return {
@@ -140,6 +144,7 @@ export const useMenu = ({ setProducts, setError }: useMenuType) => {
     categories,
     optionsPopup,
     loading: loading || pending,
+    isAddingToCart,
   };
 };
 

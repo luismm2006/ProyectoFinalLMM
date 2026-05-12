@@ -13,6 +13,7 @@ export const useCustomize = () => {
   const [error, setError] = useState<string | null>(null);
   const [product, setProduct] = useState<Food | null>(null);
   const [loading, setLoading] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
   const [ingredients, setIngredients] = useState<IngredientCustomResponse[]>([]);
   const [newPrice, setNewPrice] = useState<number>();
   const [showPopup, setShowPopup] = useState(false);
@@ -59,26 +60,31 @@ export const useCustomize = () => {
   };
 
   const handleAddToCart = () => {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const cartItem: CartItem = {
-      id: cart.length > 0 ? cart[cart.length - 1].id + 1 : 1,
-      idFood: product!.id,
-      name: product!.name,
-      price: newPrice!,
-      quantity: 1,
-      image: product!.image,
-      type: 'CUSTOM',
-      ingredients: ingredients.filter(ing => ing.quantity > 0),
-    };
-    cart.push(cartItem);
-    localStorage.setItem('cart', JSON.stringify(cart));
-    setOptionsPopup({
-      text: 'Producto añadido al carrito',
-      message: '¡Tu producto ha sido agregado al carrito!',
-      route: '/cart',
-      visible: true,
-    });
-    setShowPopup(true);
+    setIsAdding(true);
+    try {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const cartItem: CartItem = {
+        id: cart.length > 0 ? cart[cart.length - 1].id + 1 : 1,
+        idFood: product!.id,
+        name: product!.name,
+        price: newPrice!,
+        quantity: 1,
+        image: product!.image,
+        type: 'CUSTOM',
+        ingredients: ingredients.filter(ing => ing.quantity > 0),
+      };
+      cart.push(cartItem);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      setOptionsPopup({
+        text: 'Producto añadido al carrito',
+        message: '¡Tu producto ha sido agregado al carrito!',
+        route: '/cart',
+        visible: true,
+      });
+      setShowPopup(true);
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   return {
@@ -92,5 +98,6 @@ export const useCustomize = () => {
     showPopup,
     optionsPopup,
     loading,
+    isAdding,
   };
 };

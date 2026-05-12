@@ -2,7 +2,7 @@ import { PopUp } from "../../components/PopUp/PopUp";
 import "./Cart.css";
 import { useCart } from "./Hooks/useCart";
 export default function CartPage() {
-  const { cart, totalPrice, totalPoints, popupOptions, handleDelete, handleControlPay, ispay, showPopup } = useCart();
+  const { cart, totalPrice, totalPoints, popupOptions, handleDelete, handleControlPay, ispay, isDeleting, showPopup } = useCart();
   
   return (
     <div className="cart-container">
@@ -48,7 +48,7 @@ export default function CartPage() {
                     </div>
                   ) : ""}
                 <div className="cart-quantity">
-                  <button onClick={() => handleDelete(item)}>-</button>
+                  <button onClick={() => handleDelete(item)} disabled={isDeleting}>-</button>
                   <span>{item.quantity}</span>
                 </div>
               </div>

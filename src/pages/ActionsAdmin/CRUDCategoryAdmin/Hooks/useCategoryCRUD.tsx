@@ -9,6 +9,7 @@ export const useCategoryCRUD = () => {
     const mode = action;
     const { token, loading } = useAuth();    
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoadingData, setIsLoadingData] = useState(true);
     const [formCategory, setFormCategory] = useState<Omit<CategoryResponse, 'id'>>({
         name: "",
@@ -77,6 +78,7 @@ export const useCategoryCRUD = () => {
 
         if (mode === "details") return;
         
+        setIsSubmitting(true);
         try {
             if (mode === "add") {
                 await postAddCategory(formCategory, token!);
@@ -114,6 +116,8 @@ export const useCategoryCRUD = () => {
                 visible: true,
             });
             setShowPopup(true);
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -126,6 +130,7 @@ export const useCategoryCRUD = () => {
         optionShowPopup,
         validationError,
         isLoadingData,
+        isSubmitting,
         handleChange,
         handleSubmit
     };

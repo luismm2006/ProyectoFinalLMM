@@ -13,6 +13,7 @@ export default function CRUDOffer() {
     showPopup,
     optionShowPopup,
     isLoadingData,
+    isSubmitting,
     handleChange,
     handleSubmit
   } = useOfferCrud();
@@ -81,10 +82,10 @@ export default function CRUDOffer() {
 
       {/* BOTONES */}
       <div className="offer-buttons">
-        {mode === "add" && <button className="btn-add" onClick={handleSubmit}>Crear</button>}
-        {mode === "edit" && <button className="btn-edit" onClick={handleSubmit}>Guardar cambios</button>}
-        {mode === "delete" && <button className="btn-delete" onClick={handleSubmit}>Eliminar</button>}
-        <button className="btn-back" onClick={() => window.history.back()}>Volver</button>
+        {mode === "add" && <button className="btn-add" onClick={handleSubmit} disabled={isSubmitting}>Crear</button>}
+        {mode === "edit" && <button className="btn-edit" onClick={handleSubmit} disabled={isSubmitting}>Guardar cambios</button>}
+        {mode === "delete" && <button className="btn-delete" onClick={handleSubmit} disabled={isSubmitting}>Eliminar</button>}
+        <button className="btn-back" onClick={() => window.history.back()} disabled={isSubmitting}>Volver</button>
       </div>
       {showPopup && (
         <PopUp 

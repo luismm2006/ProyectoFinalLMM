@@ -16,6 +16,7 @@ export const useOfferCrud = () => {
     const [error, setError] = useState("");
     const [validationError, setValidationError] = useState("");
     const [isLoadingData, setIsLoadingData] = useState(true);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [showPopup, setShowPopup] = useState(false);
     const [optionShowPopup, setOptionShowPopup] = useState({
         text: '',
@@ -113,6 +114,7 @@ export const useOfferCrud = () => {
     const handleSubmit = async () => {
         if (!validate()) return;
 
+        setIsSubmitting(true);
         try {
             if (mode === "add") {
                 await postAddOffer(formOffer, token!);
@@ -158,6 +160,8 @@ export const useOfferCrud = () => {
 
         } catch (err) {
             setError(err instanceof Error ? err.message : "Error desconocido");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -170,6 +174,7 @@ export const useOfferCrud = () => {
         validationError,
         mode,
         isLoadingData,
+        isSubmitting,
         handleChange,
         handleSubmit
     };

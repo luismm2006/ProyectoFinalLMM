@@ -22,6 +22,7 @@ export default function MenuOffer() {
     handleGetAllOffer,
     handleGetOfferByCategory,
     handleAddToCart,
+    isAddingToCart,
     categories,
     showPopup,
     optionsPopup,
@@ -112,6 +113,7 @@ export default function MenuOffer() {
               key={offer.id}
               offer={offer}
               handleAddToCart={handleAddToCart}
+              isAddingToCart={isAddingToCart}
             />
           ))
         ) : (

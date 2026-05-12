@@ -23,6 +23,7 @@ export default function Menu() {
     handleGetFoodByCategory,
     handleGetAllFood,
     handleAddToCart,
+    isAddingToCart,
     showPopup,
     categories,
     optionsPopup,
@@ -104,6 +105,7 @@ export default function Menu() {
               key={product.id}
               product={product}
               handleAddToCart={handleAddToCart}
+              isAddingToCart={isAddingToCart}
             />
           ))
         ) : (

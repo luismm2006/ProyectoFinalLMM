@@ -12,6 +12,7 @@ interface useMenuType {
 export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
   const [showPopup, setShowPopup] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [optionsPopup, setOptionsPopup] = useState({
     text: '',
@@ -102,6 +103,7 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
     });
   };
   const handleAddToCart = async (offer: OfferResponse) => {
+    setIsAddingToCart(true);
     try {
       const cart = JSON.parse(localStorage.getItem('cart') || '[]');
       const cartItem: CartItemOffer = {
@@ -128,6 +130,8 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
       } else {
         setError('Error desconocido al añadir al carrito');
       }
+    } finally {
+      setIsAddingToCart(false);
     }
   };
 
@@ -138,7 +142,8 @@ export const useMenuOffer = ({ setOffer, setError }: useMenuType) => {
     showPopup,
     categories,
     optionsPopup,
-    loading: loading || pending, // Mostrar loader mientras pending O loading
+    loading: loading || pending,
+    isAddingToCart,
   };
 };
  

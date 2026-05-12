@@ -7,7 +7,7 @@ import { useState } from "react";
 export default function Profile() {
   
   const [error, setError] = useState<string>("");
-  const { handleUpdateProfile, handleChange, formError,showPopup, profile, form, optionsPopup, loadingProfile } = useProfile({
+  const { handleUpdateProfile, handleChange, formError,showPopup, profile, form, optionsPopup, loadingProfile, isUpdating } = useProfile({
     setError
   });
 
@@ -59,7 +59,7 @@ export default function Profile() {
         />
         {formError && <p className="error">{formError}</p>}
 
-        <button className="btn-update" disabled={formError !== "" || (form.name === profile?.name && form.email === profile?.email)} onClick={() => handleUpdateProfile(form)}>
+        <button className="btn-update" disabled={formError !== "" || (form.name === profile?.name && form.email === profile?.email) || isUpdating} onClick={() => handleUpdateProfile(form)}>
           Actualizar
         </button>
         {showPopup && (

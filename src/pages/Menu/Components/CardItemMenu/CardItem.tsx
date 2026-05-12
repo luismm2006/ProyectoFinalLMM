@@ -6,9 +6,10 @@ import type { Food } from "../../../../types/foodResponse";
 interface CardItemProps {
   product: Food;
   handleAddToCart: (product: Food) => void;
+  isAddingToCart?: boolean;
 }
 
-export default function CardItem({ product, handleAddToCart }: CardItemProps) {
+export default function CardItem({ product, handleAddToCart, isAddingToCart = false }: CardItemProps) {
     const navigate = useNavigate();
     const { token, role } = useAuth();
     
@@ -36,7 +37,7 @@ export default function CardItem({ product, handleAddToCart }: CardItemProps) {
                 <div className="product-buttons">
                   <button
                     className="btn-personalizar"
-                    disabled={product.stock === 0}
+                    disabled={product.stock === 0 || isAddingToCart}
                     onClick={() => navigate("/customize/" + product.id)}
                   >
                     Personalizar
@@ -44,7 +45,7 @@ export default function CardItem({ product, handleAddToCart }: CardItemProps) {
 
                   <button
                     className="btn-carrito"
-                    disabled={product.stock === 0}
+                    disabled={product.stock === 0 || isAddingToCart}
                     onClick={() => handleAddToCart(product)}
                   >
                     Añadir al carrito

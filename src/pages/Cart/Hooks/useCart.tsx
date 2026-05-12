@@ -7,6 +7,7 @@ export const useCart = () => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const { token, setPoints } = useAuth();
   const [ispay, setIsPay] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [popupOptions, setPopupOptions] = useState({
     text: "",
@@ -29,11 +30,16 @@ export const useCart = () => {
     .reduce((acc, item) => acc + (item.pointsCost! * item.quantity), 0);
 
   const handleDelete = (item: CartItem) => {    
-    const updatedCart = cart.filter(
-      cartItem => !(cartItem.id === item.id && cartItem.type === item.type)
-    );
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    setIsDeleting(true);
+    try {
+      const updatedCart = cart.filter(
+        cartItem => !(cartItem.id === item.id && cartItem.type === item.type)
+      );
+      setCart(updatedCart);
+      localStorage.setItem('cart', JSON.stringify(updatedCart));
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   const handlePay = async () => {
@@ -79,6 +85,7 @@ export const useCart = () => {
     totalPrice,
     totalPoints,
     ispay,
+    isDeleting,
     handleControlPay,
     handleDelete,
     handlePay,
